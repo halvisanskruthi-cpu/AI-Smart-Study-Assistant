@@ -1,0 +1,280 @@
+{% extends 'base.html' %}
+
+{% block title %}AI Quiz | AI Smart Study Assistant{% endblock %}
+
+{% block content %}
+<div class="space-y-lg">
+    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-md">
+        <div>
+            <h2 class="font-headline-lg text-on-surface dark:text-slate-100">AI Self-Evaluation</h2>
+            <p class="text-on-surface-variant dark:text-slate-400">Interactive testing generated automatically from study notes.</p>
+        </div>
+        
+        {% if all_notes %}
+            <div class="flex items-center gap-sm">
+                <label class="font-bold text-xs uppercase text-on-surface-variant dark:text-slate-400">Active Document:</label>
+                <select onchange="if(this.value) location.href='/ai/quiz/' + this.value" class="rounded-lg bg-white dark:bg-slate-800 border-outline-variant dark:border-slate-700 text-sm py-1.5 focus:ring-primary dark:text-slate-200">
+                    {% for n in all_notes %}
+                        <option value="{{ n.id }}" {% if n.id == note.id %}selected{% endif %}>{{ n.filename }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        {% endif %}
+    </div>
+
+    <div id="quiz-content">
+        {% if quiz and questions_data %}
+            <!-- Interactive Quiz Card container -->
+            <div class="glass-card rounded-[16px] p-xl space-y-lg max-w-2xl mx-auto border border-outline-variant/20 dark:border-slate-800" id="active-quiz-card">
+                <!-- Question Progress header -->
+                <div class="flex justify-between items-center border-b border-outline-variant/10 dark:border-slate-850 pb-sm">
+                    <span class="text-xs font-bold uppercase tracking-wider text-primary dark:text-blue-400" id="quiz-progress-text">Question 1 of 4</span>
+                    <div class="h-2 w-32 bg-surface-container dark:bg-slate-700 rounded-full overflow-hidden">
+                        <div class="h-full primary-gradient rounded-full" id="quiz-progress-bar" style="width: 25%"></div>
+                    </div>
+                </div>
+
+                <!-- Active question layout -->
+                <div class="space-y-md">
+                    <h3 class="font-headline-md text-on-surface dark:text-slate-100 text-lg md:text-xl" id="question-text-field">Loading question...</h3>
+                    <div class="space-y-sm" id="options-buttons-container">
+                        <!-- Loaded dynamically -->
+                    </div>
+                </div>
+
+                <!-- Footer control -->
+                <div class="flex justify-end pt-sm hidden" id="next-btn-container">
+                    <button onclick="nextQuestion()" class="primary-gradient text-white px-lg py-sm rounded-xl font-bold flex items-center gap-xs hover:scale-105 active:scale-95 transition-transform shadow" id="next-question-btn">
+                        <span>Next Question</span>
+                        <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quiz Results card (hidden by default) -->
+            <div class="glass-card rounded-[16px] p-xl text-center space-y-lg max-w-xl mx-auto border border-outline-variant/20 dark:border-slate-800 hidden" id="results-card">
+                <div class="w-20 h-20 rounded-full flex items-center justify-center mx-auto" id="results-icon-bg">
+                    <span class="material-symbols-outlined text-[48px]" id="results-icon">check_circle</span>
+                </div>
+                
+                <div class="space-y-sm">
+                    <h3 class="font-headline-md text-on-surface dark:text-slate-100">Quiz Completed!</h3>
+                    <p class="text-3xl font-extrabold text-primary dark:text-blue-400" id="score-text-field">0 / 0</p>
+                    <p class="text-sm text-on-surface-variant dark:text-slate-400" id="score-pct-field">You scored 0% on this evaluation</p>
+                </div>
+                
+                <div class="bg-surface-container-low dark:bg-slate-850 p-md rounded-xl text-left border border-outline-variant/10 dark:border-slate-800">
+                    <p class="font-bold text-xs uppercase tracking-wider text-on-surface-variant dark:text-slate-400 mb-xs">Feedback:</p>
+                    <p class="text-sm text-on-surface dark:text-slate-200" id="feedback-text-field">Review comments loading...</p>
+                </div>
+
+                <div class="flex gap-md justify-center">
+                    <button onclick="restartQuiz()" class="primary-gradient text-white px-lg py-sm rounded-xl font-bold hover:scale-105 active:scale-95 transition-transform">Retake Quiz</button>
+                    <a href="{{ url_for('ai.summary', note_id=note.id) }}" class="px-lg py-sm rounded-xl border border-outline-variant dark:border-slate-700 text-on-surface dark:text-slate-350 font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition-all text-center block">Review Summary</a>
+                </div>
+            </div>
+        {% elif note %}
+            <div class="glass-card rounded-[16px] p-xl text-center py-16 space-y-md border border-outline-variant/20 dark:border-slate-800">
+                <span class="material-symbols-outlined text-5xl text-on-surface-variant dark:text-slate-400 animate-pulse">quiz</span>
+                <h3 class="font-headline-md text-on-surface dark:text-slate-200">No Assessment Loaded</h3>
+                <p class="text-on-surface-variant dark:text-slate-400 max-w-md mx-auto">Generate a quiz using our AI framework to test your conceptual knowledge on this PDF document.</p>
+                <button onclick="generateQuiz('{{ note.id }}')" class="primary-gradient text-white px-xl py-md rounded-xl font-bold flex items-center justify-center gap-xs mx-auto hover:scale-105 active:scale-95 transition-transform">
+                    <span class="material-symbols-outlined">psychology</span>
+                    Compile Interactive Quiz
+                </button>
+            </div>
+        {% else %}
+            <div class="glass-card rounded-[16px] p-xl text-center py-16 space-y-md border border-outline-variant/20 dark:border-slate-800">
+                <span class="material-symbols-outlined text-5xl text-on-surface-variant dark:text-slate-400 animate-pulse">quiz</span>
+                <h3 class="font-headline-md text-on-surface dark:text-slate-200">No PDF Materials Found</h3>
+                <p class="text-on-surface-variant dark:text-slate-400 max-w-md mx-auto">Upload textbook notes PDF to invoke AI quiz-generating services.</p>
+                <a href="{{ url_for('main.upload') }}" class="primary-gradient text-white px-xl py-md rounded-xl font-bold flex items-center justify-center gap-xs mx-auto hover:scale-105 active:scale-95 transition-transform w-fit">
+                    <span class="material-symbols-outlined">upload_file</span>
+                    Upload PDF Note
+                </a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+{% if quiz and questions_data %}
+<script>
+    // Load Flask questions object safely
+    const questions = {{ questions_data | tojson | safe }};
+    let currentIndex = 0;
+    let answers = {};
+    let isAnswered = false;
+
+    window.addEventListener('DOMContentLoaded', () => {
+        loadQuestion(0);
+    });
+
+    function loadQuestion(index) {
+        if(index >= questions.length) {
+            finishQuiz();
+            return;
+        }
+
+        currentIndex = index;
+        isAnswered = false;
+        
+        // Progress UI
+        const progressPct = ((index + 1) / questions.length) * 100;
+        document.getElementById('quiz-progress-text').innerText = `Question ${index + 1} of ${questions.length}`;
+        document.getElementById('quiz-progress-bar').style.width = `${progressPct}%`;
+        
+        // Question text
+        document.getElementById('question-text-field').innerText = questions[index].question;
+        
+        // Hide next button
+        document.getElementById('next-btn-container').classList.add('hidden');
+        
+        // Render options buttons
+        let html = '';
+        questions[index].options.forEach((opt, idx) => {
+            html += `
+            <button onclick="selectOption(${idx})" id="opt-btn-${idx}" class="w-full flex items-center justify-between px-md py-md border border-outline-variant dark:border-slate-700 rounded-xl font-body-md text-left transition-all hover:bg-primary/5 dark:hover:bg-blue-500/10 text-on-surface dark:text-slate-200">
+                <span>${opt}</span>
+                <span id="opt-icon-${idx}" class="opacity-0"></span>
+            </button>
+            `;
+        });
+        document.getElementById('options-buttons-container').innerHTML = html;
+    }
+
+    function selectOption(selectedIdx) {
+        if (isAnswered) return;
+        isAnswered = true;
+        
+        answers[currentIndex] = selectedIdx;
+        const questionObj = questions[currentIndex];
+        const correctIdx = questionObj.answer;
+
+        // Highlight buttons
+        questionObj.options.forEach((opt, idx) => {
+            const btn = document.getElementById(`opt-btn-${idx}`);
+            const icon = document.getElementById(`opt-icon-${idx}`);
+            if (!btn || !icon) return;
+            
+            btn.onclick = null; // disable further clicks
+            
+            if (idx === correctIdx) {
+                // Correct styling
+                btn.className = "w-full flex items-center justify-between px-md py-md border border-success-green bg-success-green/10 text-success-green rounded-xl font-body-md text-left transition-all";
+                icon.className = "material-symbols-outlined text-success-green text-md";
+                icon.innerText = "check_circle";
+            } else if (idx === selectedIdx) {
+                // Incorrect styling
+                btn.className = "w-full flex items-center justify-between px-md py-md border border-error bg-error-container/20 text-error-red rounded-xl font-body-md text-left transition-all";
+                icon.className = "material-symbols-outlined text-error text-md";
+                icon.innerText = "cancel";
+            } else {
+                btn.className = "w-full flex items-center justify-between px-md py-md border border-outline-variant dark:border-slate-800 rounded-xl font-body-md text-left transition-all opacity-50";
+            }
+        });
+
+        // Show Next button
+        const nextContainer = document.getElementById('next-btn-container');
+        const nextBtnSpan = document.getElementById('next-question-btn').querySelector('span');
+        if (currentIndex === questions.length - 1) {
+            nextBtnSpan.innerText = "Finish Assessment";
+        } else {
+            nextBtnSpan.innerText = "Next Question";
+        }
+        nextContainer.classList.remove('hidden');
+    }
+
+    function nextQuestion() {
+        loadQuestion(currentIndex + 1);
+    }
+
+    function finishQuiz() {
+        document.getElementById('active-quiz-card').classList.add('hidden');
+        const resultsCard = document.getElementById('results-card');
+        resultsCard.classList.remove('hidden');
+
+        // Score calculations
+        let correctCount = 0;
+        questions.forEach((q, idx) => {
+            if (answers[idx] === q.answer) {
+                correctCount++;
+            }
+        });
+
+        const scorePct = Math.round((correctCount / questions.length) * 100);
+        const passed = scorePct >= 70;
+
+        // UI rendering
+        document.getElementById('score-text-field').innerText = `${correctCount} / ${questions.length}`;
+        document.getElementById('score-pct-field').innerText = `You scored ${scorePct}% on this evaluation`;
+
+        const iconBg = document.getElementById('results-icon-bg');
+        const iconSpan = document.getElementById('results-icon');
+        const feedbackField = document.getElementById('feedback-text-field');
+
+        if (passed) {
+            iconBg.className = "w-20 h-20 rounded-full flex items-center justify-center mx-auto bg-success-green/10 text-success-green";
+            iconSpan.innerText = "check_circle";
+            feedbackField.innerText = "Excellent understanding! You have mastered the core materials in this document. Keep going!";
+        } else {
+            iconBg.className = "w-20 h-20 rounded-full flex items-center justify-center mx-auto bg-error-container/20 text-error-red";
+            iconSpan.innerText = "cancel";
+            feedbackField.innerText = "Reviewing the summary and flashcard stack will help reinforce these concepts. Let's try again.";
+        }
+
+        // POST score results to database
+        const scoreStr = `${correctCount}/${questions.length}`;
+        fetch(`/ai/quiz/submit/{{ note.id }}`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                score: scoreStr,
+                percentage: scorePct
+            })
+        })
+        .then(res => res.json())
+        .catch(err => console.error(err));
+    }
+
+    function restartQuiz() {
+        answers = {};
+        isAnswered = false;
+        document.getElementById('results-card').classList.add('hidden');
+        document.getElementById('active-quiz-card').classList.remove('hidden');
+        loadQuestion(0);
+    }
+</script>
+{% endif %}
+
+<script>
+    function generateQuiz(noteId) {
+        const btn = document.querySelector('button[onclick^="generateQuiz"]');
+        if(btn) btn.disabled = true;
+
+        fetch(`/ai/quiz/generate/${noteId}`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {
+                alert('Interactive quiz compiled successfully!');
+                window.location.reload();
+            } else {
+                alert('Generation failed: ' + (data.error || 'Unknown error'));
+                if(btn) btn.disabled = false;
+            }
+        })
+        .catch(err => {
+            console.error(err);
+            if(btn) btn.disabled = false;
+        });
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends 'auth_base.html' %}
+
+{% block title %}403 Forbidden | AI Smart Study Assistant{% endblock %}
+
+{% block content %}
+<div class="glass-card rounded-xl p-lg md:p-xl text-center relative overflow-hidden py-16 space-y-md">
+    <span class="material-symbols-outlined text-[72px] text-error dark:text-rose-400 animate-bounce">gpp_bad</span>
+    <h2 class="font-headline-lg text-on-surface dark:text-slate-100">403 - Access Denied</h2>
+    <p class="text-on-surface-variant dark:text-slate-400 max-w-md mx-auto">You do not have the required permissions or correct role to view this page.</p>
+    
+    <div class="pt-lg flex gap-md justify-center">
+        <a class="primary-gradient text-white px-lg py-sm rounded-xl font-bold hover:scale-105 active:scale-95 transition-transform shadow flex items-center gap-xs" href="{{ url_for('main.dashboard') }}">
+            <span class="material-symbols-outlined text-sm">home</span>
+            Dashboard
+        </a>
+        <a class="px-lg py-sm rounded-xl border border-outline-variant dark:border-slate-700 text-on-surface dark:text-slate-350 font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition-all" href="{{ url_for('auth.logout') }}">
+            Sign Out
+        </a>
+    </div>
+</div>
+{% endblock %}

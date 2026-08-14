@@ -1,0 +1,138 @@
+{% extends 'base.html' %}
+
+{% block title %}Upload Notes | AI Smart Study Assistant{% endblock %}
+
+{% block content %}
+<div class="space-y-lg">
+    <h2 class="font-headline-lg text-on-surface dark:text-slate-100">Upload Notes</h2>
+    <p class="text-on-surface-variant dark:text-slate-400">Upload your study material in PDF format. Our AI will analyze it to generate summaries, interactive flashcards, and quizzes.</p>
+    
+    <div class="glass-card rounded-[16px] p-xl flex flex-col items-center justify-center border-2 border-dashed border-primary/30 dark:border-blue-500/30 py-16 hover:border-primary transition-colors cursor-pointer relative"
+         id="dropzone"
+         onclick="triggerFileInput()"
+         ondragover="handleDragOver(event)"
+         ondragleave="handleDragLeave(event)"
+         ondrop="handleDrop(event)">
+        
+        <input type="file" id="fileInput" class="hidden" accept=".pdf" onchange="handleFileSelect(event)"/>
+        
+        <div class="w-16 h-16 rounded-full bg-primary/10 text-primary dark:text-blue-400 flex items-center justify-center mb-md">
+            <span class="material-symbols-outlined text-4xl">cloud_upload</span>
+        </div>
+        
+        <h3 class="font-headline-md text-on-surface dark:text-slate-200 mb-xs">Drag and Drop PDF here</h3>
+        <p class="text-on-surface-variant dark:text-slate-400 text-sm">or click to browse from files (Max size: 25MB)</p>
+    </div>
+
+    <!-- Simulation progress overlay -->
+    <div id="upload-progress-container" class="hidden glass-card rounded-[16px] p-xl space-y-md">
+        <div class="flex justify-between items-center text-sm font-bold text-on-surface dark:text-slate-200">
+            <span id="uploading-file-name">Analyzing document...</span>
+            <span id="upload-pct">0%</span>
+        </div>
+        <div class="w-full h-3 bg-surface-container-highest dark:bg-slate-700 rounded-full overflow-hidden">
+            <div id="upload-pct-bar" class="h-full primary-gradient rounded-full transition-all duration-200" style="width: 0%"></div>
+        </div>
+        <p class="text-xs text-on-surface-variant dark:text-slate-400 italic">AI Smart Study Assistant is reading, summarizing, and structuring study materials...</p>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    function triggerFileInput() {
+        document.getElementById('fileInput').click();
+    }
+
+    function handleDragOver(e) {
+        e.preventDefault();
+        document.getElementById('dropzone').classList.add('border-primary', 'bg-primary/5');
+    }
+
+    function handleDragLeave(e) {
+        e.preventDefault();
+        document.getElementById('dropzone').classList.remove('border-primary', 'bg-primary/5');
+    }
+
+    function handleDrop(e) {
+        e.preventDefault();
+        document.getElementById('dropzone').classList.remove('border-primary', 'bg-primary/5');
+        const files = e.dataTransfer.files;
+        if (files.length > 0) {
+            uploadFile(files[0]);
+        }
+    }
+
+    function handleFileSelect(e) {
+        const files = e.target.files;
+        if (files.length > 0) {
+            uploadFile(files[0]);
+        }
+    }
+
+    function uploadFile(file) {
+        if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
+            alert('Please upload a valid PDF file.');
+            return;
+        }
+
+        document.getElementById('dropzone').classList.add('hidden');
+        const progressContainer = document.getElementById('upload-progress-container');
+        progressContainer.classList.remove('hidden');
+        document.getElementById('uploading-file-name').innerText = `Uploading and processing ${file.name}...`;
+
+        let currentPct = 0;
+        function updatePct(pct) {
+            currentPct = Math.min(100, Math.max(currentPct, pct));
+            document.getElementById('upload-pct').innerText = `${currentPct}%`;
+            document.getElementById('upload-pct-bar').style.width = `${currentPct}%`;
+        }
+
+        // Start smooth progress animation while server processes
+        const processingInterval = setInterval(() => {
+            if (currentPct < 90) {
+                updatePct(currentPct + Math.floor(Math.random() * 5) + 3);
+            }
+        }, 300);
+
+        const formData = new FormData();
+        formData.append('file', file);
+
+        const xhr = new XMLHttpRequest();
+        xhr.open('POST', "{{ url_for('main.upload') }}", true);
+
+        xhr.upload.onprogress = function(e) {
+            if (e.lengthComputable) {
+                const networkPct = Math.round((e.loaded / e.total) * 50);
+                updatePct(networkPct);
+            }
+        };
+
+        xhr.onload = function() {
+            clearInterval(processingInterval);
+            if (xhr.status === 200) {
+                updatePct(100);
+                setTimeout(() => {
+                    alert('PDF uploaded and AI cognitive assets generated successfully!');
+                    window.location.href = "{{ url_for('main.notes') }}";
+                }, 400);
+            } else {
+                let err = 'Unknown error';
+                try {
+                    err = JSON.parse(xhr.responseText).error || err;
+                } catch(e) {}
+                alert('Upload failed: ' + err);
+                window.location.reload();
+            }
+        };
+
+        xhr.onerror = function() {
+            clearInterval(processingInterval);
+            alert('Network error occurred during upload.');
+            window.location.reload();
+        };
+
+        xhr.send(formData);
+    }
+</script>
+{% endblock %}

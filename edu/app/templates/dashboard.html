@@ -1,0 +1,370 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard | AI Smart Study Assistant{% endblock %}
+
+{% block content %}
+<div class="space-y-xl">
+    <!-- 1. Hero Card -->
+    <section class="glass-card rounded-[16px] p-xl relative overflow-hidden group">
+        <div
+            class="absolute -top-24 -right-24 w-64 h-64 bg-primary/20 blur-[100px] rounded-full group-hover:scale-125 transition-transform duration-700">
+        </div>
+        <div
+            class="absolute -bottom-24 -left-24 w-64 h-64 bg-secondary/20 blur-[100px] rounded-full group-hover:scale-125 transition-transform duration-700">
+        </div>
+        <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-lg">
+            <div class="space-y-sm max-w-2xl">
+                <h2 class="font-headline-lg text-headline-lg text-on-surface dark:text-slate-100">Welcome back, <span
+                        class="text-primary dark:text-blue-400" id="hero-user-name">{{ current_user.fullName }}</span>!
+                </h2>
+                <p class="text-on-surface-variant dark:text-slate-350 italic font-body-md">"The beautiful thing about
+                    learning is that no one can take it away from you." — B.B. King</p>
+                <div class="pt-md space-y-xs">
+                    <div class="flex justify-between items-end">
+                        <span
+                            class="font-label-sm text-label-sm uppercase tracking-wider text-primary dark:text-blue-400">Daily
+                            Study Goal</span>
+                        <span class="font-bold text-primary dark:text-blue-400" id="daily-target-pct">{{
+                            current_user.study_goal_target }}%</span>
+                    </div>
+                    <div class="w-full h-3 bg-surface-container-highest dark:bg-slate-700 rounded-full overflow-hidden">
+                        <div class="h-full primary-gradient rounded-full transition-all duration-300"
+                            id="daily-target-bar" style="width: {{ current_user.study_goal_target }}%"></div>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <a href="{{ url_for('main.planner') }}"
+                    class="primary-gradient text-white px-xl py-md rounded-xl font-bold flex items-center gap-sm hover:scale-105 active:scale-95 transition-all shadow-lg shimmer-btn whitespace-nowrap">
+                    Continue Studying
+                    <span class="material-symbols-outlined">play_arrow</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Statistics Grid -->
+    <section class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-md">
+        <div class="glass-card p-md rounded-[16px] border-l-4 border-primary hover:-translate-y-1 transition-transform">
+            <p class="text-xs font-bold text-on-surface-variant dark:text-slate-400 uppercase tracking-tighter">Total
+                Notes</p>
+            <p class="text-3xl font-extrabold text-on-surface dark:text-slate-100 mt-base">{{ total_notes }}</p>
+        </div>
+        <div
+            class="glass-card p-md rounded-[16px] border-l-4 border-secondary hover:-translate-y-1 transition-transform">
+            <p class="text-xs font-bold text-on-surface-variant dark:text-slate-400 uppercase tracking-tighter">AI
+                Summaries</p>
+            <p class="text-3xl font-extrabold text-on-surface dark:text-slate-100 mt-base">{{ total_summaries }}</p>
+        </div>
+        <div
+            class="glass-card p-md rounded-[16px] border-l-4 border-success-green hover:-translate-y-1 transition-transform">
+            <p class="text-xs font-bold text-on-surface-variant dark:text-slate-400 uppercase tracking-tighter">Quizzes
+            </p>
+            <p class="text-3xl font-extrabold text-on-surface dark:text-slate-100 mt-base">{{ total_quizzes }}</p>
+        </div>
+        <div
+            class="glass-card p-md rounded-[16px] border-l-4 border-warning-orange hover:-translate-y-1 transition-transform">
+            <p class="text-xs font-bold text-on-surface-variant dark:text-slate-400 uppercase tracking-tighter">
+                Flashcards</p>
+            <p class="text-3xl font-extrabold text-on-surface dark:text-slate-100 mt-base">{{ total_flashcards }}</p>
+        </div>
+        <div
+            class="glass-card p-md rounded-[16px] border-l-4 border-primary-container hover:-translate-y-1 transition-transform">
+            <p class="text-xs font-bold text-on-surface-variant dark:text-slate-400 uppercase tracking-tighter">Study
+                Hours</p>
+            <p class="text-3xl font-extrabold text-on-surface dark:text-slate-100 mt-base">84.5</p>
+        </div>
+        <div
+            class="glass-card p-md rounded-[16px] border-l-4 border-error-red hover:-translate-y-1 transition-transform">
+            <p class="text-xs font-bold text-on-surface-variant dark:text-slate-400 uppercase tracking-tighter">Upcoming
+            </p>
+            <p class="text-3xl font-extrabold text-on-surface dark:text-slate-100 mt-base">{{ upcoming_sessions }}</p>
+        </div>
+    </section>
+
+    <!-- 3. Quick Actions -->
+    <section>
+        <h3 class="font-headline-md text-headline-md text-on-surface dark:text-slate-200 mb-lg">Quick Actions</h3>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-md">
+            <a href="{{ url_for('main.upload') }}"
+                class="flex flex-col items-center justify-center p-lg glass-card rounded-[16px] gap-sm hover:bg-primary/5 transition-all group text-center">
+                <div
+                    class="w-12 h-12 rounded-xl bg-primary/10 text-primary dark:text-blue-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <span class="material-symbols-outlined text-3xl">upload_file</span>
+                </div>
+                <span class="font-label-md text-label-md dark:text-slate-350">Upload PDF</span>
+            </a>
+            <a href="{{ url_for('ai.summary_index') }}"
+                class="flex flex-col items-center justify-center p-lg glass-card rounded-[16px] gap-sm hover:bg-secondary/5 transition-all group text-center">
+                <div
+                    class="w-12 h-12 rounded-xl bg-secondary/10 text-secondary dark:text-purple-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <span class="material-symbols-outlined text-3xl">auto_awesome</span>
+                </div>
+                <span class="font-label-md text-label-md dark:text-slate-350">Generate Summary</span>
+            </a>
+            <a href="{{ url_for('ai.quiz_index') }}"
+                class="flex flex-col items-center justify-center p-lg glass-card rounded-[16px] gap-sm hover:bg-success-green/5 transition-all group text-center">
+                <div
+                    class="w-12 h-12 rounded-xl bg-success-green/10 text-success-green flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <span class="material-symbols-outlined text-3xl">extension</span>
+                </div>
+                <span class="font-label-md text-label-md dark:text-slate-350">Start Quiz</span>
+            </a>
+            <a href="{{ url_for('ai.flashcards_index') }}"
+                class="flex flex-col items-center justify-center p-lg glass-card rounded-[16px] gap-sm hover:bg-warning-orange/5 transition-all group text-center">
+                <div
+                    class="w-12 h-12 rounded-xl bg-warning-orange/10 text-warning-orange flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <span class="material-symbols-outlined text-3xl">style</span>
+                </div>
+                <span class="font-label-md text-label-md dark:text-slate-350">Flashcards</span>
+            </a>
+            <a href="{{ url_for('main.planner') }}"
+                class="flex flex-col items-center justify-center p-lg glass-card rounded-[16px] gap-sm hover:bg-primary-container/5 transition-all group col-span-2 sm:col-span-1 text-center">
+                <div
+                    class="w-12 h-12 rounded-xl bg-primary-container/10 text-primary-container flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <span class="material-symbols-outlined text-3xl">calendar_month</span>
+                </div>
+                <span class="font-label-md text-label-md dark:text-slate-350">Study Planner</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- 4. Recent Notes -->
+    <section>
+        <div class="flex justify-between items-center mb-lg">
+            <h3 class="font-headline-md text-headline-md text-on-surface dark:text-slate-200">Recent Notes</h3>
+            <a href="{{ url_for('main.notes') }}"
+                class="text-primary dark:text-blue-400 font-bold hover:underline flex items-center gap-xs">
+                View all
+                <span class="material-symbols-outlined text-sm">arrow_forward</span>
+            </a>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-md">
+            {% for note in notes %}
+            <div
+                class="glass-card p-md rounded-[16px] group hover:border-primary/40 dark:hover:border-blue-500/40 transition-colors">
+                <div class="flex items-center gap-md mb-md">
+                    <div
+                        class="w-12 h-12 rounded-lg bg-red-50 dark:bg-red-950/30 text-red-500 flex items-center justify-center">
+                        <span class="material-symbols-outlined text-2xl">picture_as_pdf</span>
+                    </div>
+                    <div class="overflow-hidden">
+                        <h4 class="font-bold truncate text-on-surface dark:text-slate-200" title="{{ note.filename }}">
+                            {{ note.filename }}</h4>
+                        <p class="text-xs text-on-surface-variant dark:text-slate-400">Uploaded: {{ note.upload_time }}
+                        </p>
+                    </div>
+                </div>
+                <div class="flex gap-sm">
+                    <a href="{{ url_for('ai.summary', note_id=note.id) }}"
+                        class="flex-1 py-xs rounded-lg border border-outline-variant dark:border-slate-700 text-on-surface-variant dark:text-slate-350 font-bold text-xs hover:bg-surface-container-high dark:hover:bg-slate-800 transition-colors text-center">View</a>
+                    <form action="{{ url_for('main.delete_note', note_id=note.id) }}" method="POST"
+                        onsubmit="return confirm('Delete this note?');">
+                        <button type="submit"
+                            class="px-xs py-xs rounded-lg border border-error-container text-error dark:text-rose-400 font-bold text-xs hover:bg-error-container/20 transition-colors">
+                            <span class="material-symbols-outlined text-sm">delete</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            {% else %}
+            <div class="col-span-full py-xl text-center text-on-surface-variant dark:text-slate-400">
+                No notes uploaded yet. Click "Upload PDF" to get started!
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- 5. Study Layout (Two Columns) -->
+    <section class="grid lg:grid-cols-3 gap-xl">
+        <!-- Left: Today's Study Plan -->
+        <div class="lg:col-span-2 space-y-lg">
+            <h3 class="font-headline-md text-headline-md text-on-surface dark:text-slate-200">Today's Study Plan</h3>
+            <div class="space-y-md">
+                {% for session in today_sessions %}
+                <div class="flex gap-md" id="session-row-{{ session.id }}">
+                    <div class="flex flex-col items-center shrink-0">
+                        <div
+                            class="w-3 h-3 rounded-full ring-4 {% if loop.index0 % 3 == 0 %}ring-primary/20 bg-primary{% elif loop.index0 % 3 == 1 %}ring-secondary/20 bg-secondary{% else %}ring-warning-orange/20 bg-warning-orange{% endif %}">
+                        </div>
+                        {% if not loop.last %}
+                        <div class="w-0.5 h-full bg-outline-variant/30 dark:bg-slate-800 mt-xs"></div>
+                        {% endif %}
+                    </div>
+                    <div
+                        class="glass-card flex-1 p-md rounded-[16px] border-l-4 {% if loop.index0 % 3 == 0 %}border-l-primary{% elif loop.index0 % 3 == 1 %}border-l-secondary{% else %}border-l-warning-orange{% endif %} flex justify-between items-center">
+                        <div>
+                            <p class="font-bold text-on-surface dark:text-slate-200">{{ session.title }}</p>
+                            <p class="text-xs text-on-surface-variant dark:text-slate-400">{{ session.time_range }} • {{
+                                session.description }}</p>
+                        </div>
+                        <div id="session-status-{{ session.id }}">
+                            {% if session.is_done %}
+                            <span class="material-symbols-outlined text-success-green"
+                                style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                            {% else %}
+                            <button onclick="toggleSession('{{ session.id }}')"
+                                class="text-primary dark:text-blue-400 font-bold text-xs px-md py-xs rounded-full bg-primary/10 dark:bg-blue-500/20 hover:bg-primary/20">Start</button>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                {% else %}
+                <p class="text-on-surface-variant dark:text-slate-400">No study sessions scheduled for today.</p>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Right: Performance Overview -->
+        <div class="space-y-lg">
+            <h3 class="font-headline-md text-headline-md text-on-surface dark:text-slate-200">Performance</h3>
+            <div class="glass-card p-xl rounded-[16px] space-y-xl">
+                <!-- Weekly Hours Chart -->
+                <div>
+                    <div class="flex justify-between items-center mb-md">
+                        <p class="font-bold text-on-surface dark:text-slate-200">Weekly Study Hours</p>
+                        <span class="text-xs text-success-green">+12% vs last week</span>
+                    </div>
+                    <div class="flex items-end justify-between h-32 gap-xs px-sm">
+                        <div class="w-full bg-primary/10 rounded-t-lg transition-all hover:bg-primary"
+                            style="height: 40%"></div>
+                        <div class="w-full bg-primary/10 rounded-t-lg transition-all hover:bg-primary"
+                            style="height: 65%"></div>
+                        <div class="w-full bg-primary/10 rounded-t-lg transition-all hover:bg-primary"
+                            style="height: 50%"></div>
+                        <div class="w-full bg-primary/10 rounded-t-lg transition-all hover:bg-primary"
+                            style="height: 85%"></div>
+                        <div class="w-full bg-primary rounded-t-lg transition-all" style="height: 95%"></div>
+                        <div class="w-full bg-primary/10 rounded-t-lg transition-all hover:bg-primary"
+                            style="height: 60%"></div>
+                        <div class="w-full bg-primary/10 rounded-t-lg transition-all hover:bg-primary"
+                            style="height: 30%"></div>
+                    </div>
+                    <div
+                        class="flex justify-between mt-xs text-[10px] text-on-surface-variant dark:text-slate-400 px-sm uppercase font-bold">
+                        <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+                    </div>
+                </div>
+
+                <!-- Avg. Quiz Scores -->
+                <div class="pt-xl border-t border-outline-variant/20 dark:border-slate-800">
+                    <p class="font-bold text-on-surface dark:text-slate-200 mb-md">Avg. Quiz Scores</p>
+                    <div class="space-y-md">
+                        <div class="space-y-xs">
+                            <div class="flex justify-between text-xs">
+                                <span class="text-on-surface-variant dark:text-slate-400">Quantum Physics</span>
+                                <span class="font-bold">100%</span>
+                            </div>
+                            <div
+                                class="w-full h-2 bg-surface-container-highest dark:bg-slate-700 rounded-full overflow-hidden">
+                                <div class="h-full bg-primary rounded-full" style="width: 100%"></div>
+                            </div>
+                        </div>
+                        <div class="space-y-xs">
+                            <div class="flex justify-between text-xs">
+                                <span class="text-on-surface-variant dark:text-slate-400">Organic Chemistry</span>
+                                <span class="font-bold">85%</span>
+                            </div>
+                            <div
+                                class="w-full h-2 bg-surface-container-highest dark:bg-slate-700 rounded-full overflow-hidden">
+                                <div class="h-full bg-secondary rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Bottom Grid (Activity & AI Suggestions) -->
+    <section class="grid lg:grid-cols-2 gap-xl pb-xl">
+        <!-- Activity Timeline -->
+        <div class="space-y-lg">
+            <h3 class="font-headline-md text-headline-md text-on-surface dark:text-slate-200">Recent Activity</h3>
+            <div class="glass-card rounded-[16px] overflow-hidden">
+                <div class="divide-y divide-outline-variant/20 dark:divide-slate-800">
+                    {% for attempt in attempts %}
+                    <div class="p-md flex items-center gap-md">
+                        <div
+                            class="w-10 h-10 rounded-full bg-success-green/10 text-success-green flex items-center justify-center">
+                            <span class="material-symbols-outlined">quiz</span>
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-sm font-bold">Completed Quiz: {{ attempt.note.filename if attempt.note else
+                                'Deleted PDF' }}</p>
+                            <p class="text-xs text-on-surface-variant dark:text-slate-400">Score: {{ attempt.score }} •
+                                {{ attempt.date }}</p>
+                        </div>
+                    </div>
+                    {% else %}
+                    <div class="p-md text-center text-on-surface-variant dark:text-slate-400 text-sm">
+                        No study activities logged yet.
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- AI Suggestions Card -->
+        <div class="space-y-lg">
+            <h3 class="font-headline-md text-headline-md text-on-surface dark:text-slate-200">Latest AI Suggestions</h3>
+            <div
+                class="glass-card rounded-[16px] p-xl relative overflow-hidden group border-2 border-primary/20 dark:border-blue-500/20">
+                <div class="flex items-center gap-md mb-md">
+                    <span
+                        class="material-symbols-outlined text-primary dark:text-blue-400 text-3xl animate-pulse">auto_awesome</span>
+                    <h4 class="font-bold text-primary dark:text-blue-400">Smart Study Path</h4>
+                </div>
+                <p class="text-on-surface-variant dark:text-slate-300 font-body-md mb-lg">Based on your recent quiz
+                    scores in Chemistry, I suggest focusing on <span
+                        class="font-bold text-on-surface dark:text-slate-200">Molecular Bonding</span>. You have 3
+                    unread pages in your notes that cover this topic.</p>
+                <div class="flex gap-md">
+                    <a href="{{ url_for('ai.summary_index') }}"
+                        class="primary-gradient text-white px-lg py-sm rounded-xl font-bold text-xs hover:scale-105 transition-all shadow flex items-center justify-center">Review
+                        Now</a>
+                    <button onclick="this.parentElement.parentElement.remove()"
+                        class="px-lg py-sm rounded-xl border border-outline-variant dark:border-slate-700 font-bold text-xs hover:bg-surface-container-high dark:hover:bg-slate-800 text-on-surface dark:text-slate-300 transition-all">Dismiss</button>
+                </div>
+                <!-- Decor element -->
+                <div class="absolute -right-10 -bottom-10 opacity-5 group-hover:opacity-10 transition-opacity">
+                    <span
+                        class="material-symbols-outlined text-[120px] text-on-surface dark:text-white">psychology</span>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    function toggleSession(sessionId) {
+        fetch(`/planner/toggle/${sessionId}`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    // Update button to checkmark
+                    const container = document.getElementById(`session-status-${sessionId}`);
+                    if (data.done) {
+                        container.innerHTML = `<span class="material-symbols-outlined text-success-green" style="font-variation-settings: 'FILL' 1;">check_circle</span>`;
+                    }
+
+                    // Update goal metrics
+                    const targetPct = document.getElementById('daily-target-pct');
+                    const targetBar = document.getElementById('daily-target-bar');
+                    if (targetPct && targetBar) {
+                        targetPct.innerText = `${data.new_target}%`;
+                        targetBar.style.width = `${data.new_target}%`;
+                    }
+                }
+            })
+            .catch(err => console.error(err));
+    }
+</script>
+{% endblock %}

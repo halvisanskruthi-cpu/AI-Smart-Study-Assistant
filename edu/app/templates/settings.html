@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+
+{% block title %}Settings | AI Smart Study Assistant{% endblock %}
+
+{% block content %}
+<div class="space-y-lg max-w-2xl mx-auto">
+    <!-- Account Settings -->
+    <div class="glass-card p-lg md:p-xl rounded-[24px] border border-outline-variant/20 dark:border-slate-800 space-y-lg">
+        <div class="border-b border-outline-variant/10 dark:border-slate-850 pb-md">
+            <h2 class="font-headline-lg text-on-surface dark:text-slate-100">Account Settings</h2>
+            <p class="text-on-surface-variant dark:text-slate-400">Manage your profile, academic targets, and interface themes.</p>
+        </div>
+
+        <form method="POST" action="{{ url_for('main.settings') }}" class="space-y-lg">
+            {{ form.hidden_tag() }}
+            
+            <!-- Profile Section -->
+            <div class="space-y-md">
+                <h3 class="font-bold text-on-surface dark:text-slate-200">Personal Information</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+                    <div class="space-y-xs">
+                        <label class="text-xs font-bold uppercase tracking-wider text-on-surface-variant dark:text-slate-400">Full Name</label>
+                        {{ form.fullName(class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-lg py-sm px-md focus:ring-2 focus:ring-primary/50 text-sm text-on-surface dark:text-slate-100") }}
+                        {% for error in form.fullName.errors %}
+                            <p class="text-error dark:text-rose-400 text-xs mt-1">{{ error }}</p>
+                        {% endfor %}
+                    </div>
+                    <div class="space-y-xs">
+                        <label class="text-xs font-bold uppercase tracking-wider text-on-surface-variant dark:text-slate-400">Email Address</label>
+                        {{ form.email(class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-lg py-sm px-md focus:ring-2 focus:ring-primary/50 text-sm text-on-surface dark:text-slate-100") }}
+                        {% for error in form.email.errors %}
+                            <p class="text-error dark:text-rose-400 text-xs mt-1">{{ error }}</p>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Target Goals -->
+            <div class="space-y-md pt-md border-t border-outline-variant/10 dark:border-slate-850">
+                <h3 class="font-bold text-on-surface dark:text-slate-200">Study Goals</h3>
+                <div class="space-y-xs">
+                    <label class="text-xs font-bold uppercase tracking-wider text-on-surface-variant dark:text-slate-400">Daily Goal Target (%)</label>
+                    {{ form.studyGoalTarget(class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-lg py-sm px-md focus:ring-2 focus:ring-primary/50 text-sm text-on-surface dark:text-slate-100", type="number") }}
+                    {% for error in form.studyGoalTarget.errors %}
+                        <p class="text-error dark:text-rose-400 text-xs mt-1">{{ error }}</p>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Action buttons -->
+            <div class="flex justify-end gap-md pt-lg border-t border-outline-variant/10 dark:border-slate-850">
+                {{ form.submit(class="primary-gradient text-white px-xl py-md rounded-xl font-bold hover:scale-105 active:scale-95 transition-transform shadow-lg cursor-pointer shimmer-btn") }}
+            </div>
+        </form>
+    </div>
+
+    <!-- Change Password Card -->
+    <div class="glass-card p-lg md:p-xl rounded-[24px] border border-outline-variant/20 dark:border-slate-800 space-y-lg mt-lg">
+        <div class="border-b border-outline-variant/10 dark:border-slate-850 pb-md">
+            <h3 class="font-bold text-lg text-on-surface dark:text-slate-200">Change Password</h3>
+            <p class="text-on-surface-variant dark:text-slate-400 text-sm">Update your account credentials securely.</p>
+        </div>
+
+        <!-- Render change password form targeting auth blueprint -->
+        <form method="POST" action="{{ url_for('auth.change_password') }}" class="space-y-md">
+            <!-- CSRF token will be injected dynamically if needed, let's include it using standard flask form -->
+            {% if change_password_form %}
+                {{ change_password_form.hidden_tag() }}
+                
+                <div class="space-y-xs">
+                    <label class="text-xs font-bold uppercase tracking-wider text-on-surface-variant dark:text-slate-400">Current Password</label>
+                    {{ change_password_form.currentPassword(class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-lg py-sm px-md focus:ring-2 focus:ring-primary/50 text-sm text-on-surface dark:text-slate-100", placeholder="••••••••") }}
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+                    <div class="space-y-xs">
+                        <label class="text-xs font-bold uppercase tracking-wider text-on-surface-variant dark:text-slate-400">New Password</label>
+                        {{ change_password_form.newPassword(class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-lg py-sm px-md focus:ring-2 focus:ring-primary/50 text-sm text-on-surface dark:text-slate-100", placeholder="••••••••") }}
+                    </div>
+                    <div class="space-y-xs">
+                        <label class="text-xs font-bold uppercase tracking-wider text-on-surface-variant dark:text-slate-400">Confirm New Password</label>
+                        {{ change_password_form.confirmPassword(class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-lg py-sm px-md focus:ring-2 focus:ring-primary/50 text-sm text-on-surface dark:text-slate-100", placeholder="••••••••") }}
+                    </div>
+                </div>
+                <div class="flex justify-end pt-sm">
+                    {{ change_password_form.submit(class="primary-gradient text-white px-xl py-md rounded-xl font-bold hover:scale-105 active:scale-95 transition-transform shadow-lg cursor-pointer shimmer-btn") }}
+                </div>
+            {% else %}
+                <p class="text-xs text-on-surface-variant dark:text-slate-400 italic">Form loading parameters are initializing...</p>
+            {% endif %}
+        </form>
+    </div>
+</div>
+{% endblock %}

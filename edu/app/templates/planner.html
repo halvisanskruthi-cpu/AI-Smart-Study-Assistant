@@ -1,0 +1,236 @@
+{% extends 'base.html' %}
+
+{% block title %}Study Planner | AI Smart Study Assistant{% endblock %}
+
+{% block content %}
+<div class="space-y-lg">
+    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-md">
+        <div>
+            <h2 class="font-headline-lg text-on-surface dark:text-slate-100">Study Planner</h2>
+            <p class="text-on-surface-variant dark:text-slate-400">Organize and map out daily study targets.</p>
+        </div>
+        
+        <button onclick="openPlannerModal()" class="primary-gradient text-white px-lg py-sm rounded-xl font-bold flex items-center gap-xs hover:scale-105 active:scale-95 transition-transform shadow-lg">
+            <span class="material-symbols-outlined">add</span>
+            Add Session
+        </button>
+    </div>
+
+    <div class="grid lg:grid-cols-3 gap-xl">
+        <!-- Calendar View (Left 2 Columns) -->
+        <div class="lg:col-span-2 glass-card p-lg rounded-[16px] border border-outline-variant/20 dark:border-slate-800">
+            <div class="flex justify-between items-center mb-md border-b border-outline-variant/10 dark:border-slate-850 pb-sm">
+                <h3 class="font-bold text-lg text-on-surface dark:text-slate-100" id="calendar-month-year">Calendar</h3>
+                <div class="flex gap-xs">
+                    <button onclick="prevMonth()" class="p-1 rounded border border-outline-variant dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-on-surface dark:text-slate-350">
+                        <span class="material-symbols-outlined text-sm">chevron_left</span>
+                    </button>
+                    <button onclick="nextMonth()" class="p-1 rounded border border-outline-variant dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-on-surface dark:text-slate-350">
+                        <span class="material-symbols-outlined text-sm">chevron_right</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Calendar Days Grid -->
+            <div class="grid grid-cols-7 gap-1 text-center font-bold text-xs text-on-surface-variant dark:text-slate-400 uppercase mb-md">
+                <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+            </div>
+            <div class="grid grid-cols-7 gap-2 min-h-72" id="calendar-days">
+                <!-- Loaded dynamically by JS -->
+            </div>
+        </div>
+
+        <!-- Selected Day's Schedule (Right Column) -->
+        <div class="glass-card p-lg rounded-[16px] border border-outline-variant/20 dark:border-slate-800">
+            <div class="flex justify-between items-center mb-md border-b border-outline-variant/10 dark:border-slate-850 pb-sm">
+                <h3 class="font-bold text-lg text-on-surface dark:text-slate-100" id="planner-schedule-title">
+                    Schedule: {{ selected_date }}
+                </h3>
+            </div>
+            <div class="space-y-sm overflow-y-auto max-h-80" id="planner-sessions-container">
+                {% for session in selected_sessions %}
+                    <div class="p-md rounded-xl bg-white/50 dark:bg-slate-800/50 border border-outline-variant/10 dark:border-slate-850 flex justify-between items-center">
+                        <div>
+                            <p class="font-bold text-on-surface dark:text-slate-200 text-sm">{{ session.title }}</p>
+                            <p class="text-xs text-on-surface-variant dark:text-slate-400">{{ session.time_range }}</p>
+                            {% if session.description %}
+                                <p class="text-xs text-on-surface-variant dark:text-slate-400 italic">{{ session.description }}</p>
+                            {% endif %}
+                        </div>
+                        <div id="session-btn-box-{{ session.id }}">
+                            {% if session.is_done %}
+                                <span class="material-symbols-outlined text-success-green">check_circle</span>
+                            {% else %}
+                                <button onclick="toggleSessionDone('{{ session.id }}')" class="text-xs bg-primary/10 dark:bg-blue-500/20 text-primary dark:text-blue-400 font-bold px-3 py-1 rounded-full hover:bg-primary/20">Mark Done</button>
+                            {% endif %}
+                        </div>
+                    </div>
+                {% else %}
+                    <div class="py-12 text-center space-y-sm">
+                        <span class="material-symbols-outlined text-4xl text-on-surface-variant dark:text-slate-500">event_busy</span>
+                        <p class="text-xs text-on-surface-variant dark:text-slate-400 italic">No scheduled sessions for {{ selected_date }}.</p>
+                        <button onclick="openPlannerModal()" class="text-xs primary-gradient text-white font-bold px-md py-1.5 rounded-lg shadow mt-xs">Add Session for Today</button>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Planner Modal -->
+<div id="planner-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-md">
+    <div class="glass-card w-full max-w-md p-lg rounded-[24px] space-y-md border border-white/20">
+        <div class="flex justify-between items-center border-b border-outline-variant/10 dark:border-slate-850 pb-sm">
+            <h3 class="font-bold text-lg text-on-surface dark:text-slate-100">Schedule Study Session</h3>
+            <button onclick="closePlannerModal()" class="text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined">close</span></button>
+        </div>
+
+        <form method="POST" action="{{ url_for('main.planner', date=selected_date) }}" class="space-y-md">
+            {{ form.hidden_tag() }}
+            
+            <div class="space-y-xs">
+                <label class="text-xs font-bold uppercase tracking-wider text-on-surface-variant dark:text-slate-400">Date</label>
+                <input type="date" name="date" id="form-date-field" value="{{ selected_date }}" class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-lg py-sm px-md focus:ring-2 focus:ring-primary/50 text-sm text-on-surface dark:text-slate-100" required/>
+            </div>
+
+            <div class="space-y-xs">
+                <label class="text-xs font-bold uppercase tracking-wider text-on-surface-variant dark:text-slate-400">Subject / Title</label>
+                {{ form.title(class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-lg py-sm px-md focus:ring-2 focus:ring-primary/50 text-sm text-on-surface dark:text-slate-100", placeholder="e.g. Organic Chemistry Study") }}
+            </div>
+            <div class="space-y-xs">
+                <label class="text-xs font-bold uppercase tracking-wider text-on-surface-variant dark:text-slate-400">Description</label>
+                {{ form.description(class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-lg py-sm px-md focus:ring-2 focus:ring-primary/50 text-sm text-on-surface dark:text-slate-100", placeholder="e.g. Focus on mechanism pathways") }}
+            </div>
+            <div class="grid grid-cols-2 gap-sm">
+                <div class="space-y-xs">
+                    <label class="text-xs font-bold uppercase tracking-wider text-on-surface-variant dark:text-slate-400">Start Time</label>
+                    {{ form.time(type="time", class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-lg py-sm px-md focus:ring-2 focus:ring-primary/50 text-sm text-on-surface dark:text-slate-100") }}
+                </div>
+                <div class="space-y-xs">
+                    <label class="text-xs font-bold uppercase tracking-wider text-on-surface-variant dark:text-slate-400">Duration (Minutes)</label>
+                    {{ form.duration(type="number", class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-lg py-sm px-md focus:ring-2 focus:ring-primary/50 text-sm text-on-surface dark:text-slate-100", placeholder="60") }}
+                </div>
+            </div>
+            {{ form.submit(class="w-full primary-gradient text-white py-sm rounded-xl font-bold hover:scale-102 transition-transform shadow-md cursor-pointer shimmer-btn") }}
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const selectedDate = "{{ selected_date }}";
+    const sessionsList = [
+        {% for s in sessions %}
+            "{{ s.date }}",
+        {% endfor %}
+    ];
+
+    let currentYear, currentMonth;
+
+    window.addEventListener('DOMContentLoaded', () => {
+        const parts = selectedDate.split('-');
+        if (parts.length === 3) {
+            currentYear = parseInt(parts[0], 10);
+            currentMonth = parseInt(parts[1], 10) - 1; // 0-indexed
+        } else {
+            const now = new Date();
+            currentYear = now.getFullYear();
+            currentMonth = now.getMonth();
+        }
+        renderCalendar();
+    });
+
+    const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+    function renderCalendar() {
+        const grid = document.getElementById('calendar-days');
+        const header = document.getElementById('calendar-month-year');
+        if (!grid || !header) return;
+
+        header.innerText = `${monthNames[currentMonth]} ${currentYear}`;
+
+        // Get first day of month (0 = Sunday, 1 = Monday...)
+        const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+        // Convert to Monday start: Mon=0, Tue=1 ... Sun=6
+        const paddingDays = (firstDay === 0) ? 6 : firstDay - 1;
+        const totalDays = new Date(currentYear, currentMonth + 1, 0).getDate();
+
+        let html = '';
+        for (let i = 0; i < paddingDays; i++) {
+            html += `<div class="opacity-0"></div>`;
+        }
+
+        for (let day = 1; day <= totalDays; day++) {
+            const mStr = (currentMonth + 1) < 10 ? `0${currentMonth + 1}` : `${currentMonth + 1}`;
+            const dStr = day < 10 ? `0${day}` : `${day}`;
+            const dateVal = `${currentYear}-${mStr}-${dStr}`;
+            const isSelected = dateVal === selectedDate;
+            const hasSessions = sessionsList.includes(dateVal);
+
+            let style = "flex flex-col items-center justify-center p-2 rounded-xl transition-all cursor-pointer min-h-[44px] ";
+            if (isSelected) {
+                style += "bg-primary text-white font-bold shadow-md shadow-primary/20 scale-105";
+            } else {
+                style += "hover:bg-slate-100 dark:hover:bg-slate-800 text-on-surface dark:text-slate-200";
+            }
+
+            html += `
+            <div onclick="selectDate('${dateVal}')" class="${style} relative">
+                <span class="text-sm font-semibold">${day}</span>
+                ${hasSessions && !isSelected ? '<span class="absolute bottom-1 w-1.5 h-1.5 bg-secondary rounded-full"></span>' : ''}
+            </div>
+            `;
+        }
+
+        grid.innerHTML = html;
+    }
+
+    function prevMonth() {
+        currentMonth--;
+        if (currentMonth < 0) {
+            currentMonth = 11;
+            currentYear--;
+        }
+        renderCalendar();
+    }
+
+    function nextMonth() {
+        currentMonth++;
+        if (currentMonth > 11) {
+            currentMonth = 0;
+            currentYear++;
+        }
+        renderCalendar();
+    }
+
+    function selectDate(dateVal) {
+        location.href = `/planner?date=${dateVal}`;
+    }
+
+    function openPlannerModal() {
+        document.getElementById('planner-modal').classList.remove('hidden');
+    }
+
+    function closePlannerModal() {
+        document.getElementById('planner-modal').classList.add('hidden');
+    }
+
+    function toggleSessionDone(sessionId) {
+        fetch(`/planner/toggle/${sessionId}`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        })
+        .then(res => res.json())
+        .then(data => {
+            if(data.success) {
+                const box = document.getElementById(`session-btn-box-${sessionId}`);
+                box.innerHTML = `<span class="material-symbols-outlined text-success-green">check_circle</span>`;
+            }
+        })
+        .catch(err => console.error(err));
+    }
+</script>
+{% endblock %}

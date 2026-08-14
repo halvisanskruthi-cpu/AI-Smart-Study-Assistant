@@ -1,0 +1,200 @@
+{% extends 'base.html' %}
+
+{% block title %}Flashcards | AI Smart Study Assistant{% endblock %}
+
+{% block content %}
+<div class="space-y-lg">
+    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-md">
+        <div>
+            <h2 class="font-headline-lg text-on-surface dark:text-slate-100">Smart Flashcards</h2>
+            <p class="text-on-surface-variant dark:text-slate-400">Review key definitions and core terminology on study
+                cards.</p>
+        </div>
+
+        {% if all_notes %}
+        <div class="flex items-center gap-sm">
+            <label class="font-bold text-xs uppercase text-on-surface-variant dark:text-slate-400">Active
+                Document:</label>
+            <select onchange="if(this.value) location.href='/ai/flashcards/' + this.value"
+                class="rounded-lg bg-white dark:bg-slate-800 border-outline-variant dark:border-slate-700 text-sm py-1.5 focus:ring-primary dark:text-slate-200">
+                {% for n in all_notes %}
+                <option value="{{ n.id }}" {% if n.id==note.id %}selected{% endif %}>{{ n.filename }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        {% endif %}
+    </div>
+
+    <div id="flashcards-content">
+        {% if flashcards and cards_data %}
+        <div class="space-y-lg max-w-xl mx-auto">
+            <!-- Progress -->
+            <div
+                class="flex justify-between items-center text-xs font-bold text-on-surface-variant dark:text-slate-400 px-md">
+                <span id="flashcard-index-text">CARD 1 OF 4</span>
+                <span>Click card to flip</span>
+            </div>
+
+            <!-- Flip Card (3D Container) -->
+            <div class="flashcard-container h-80 w-full cursor-pointer relative" onclick="flipCard()">
+                <div class="flashcard-inner w-full h-full glass-card rounded-[24px] border border-outline-variant/30 dark:border-slate-800"
+                    id="card-inner-element">
+                    <!-- Front Side -->
+                    <div class="flashcard-front flex flex-col justify-center items-center p-xl text-center">
+                        <span class="material-symbols-outlined text-primary text-3xl mb-md">style</span>
+                        <h3 class="text-2xl font-extrabold text-on-surface dark:text-white" id="card-front-text">Term
+                        </h3>
+                        <p
+                            class="text-xs text-on-surface-variant dark:text-slate-400 mt-8 uppercase tracking-wider font-bold">
+                            Show Back</p>
+                    </div>
+
+                    <!-- Back Side -->
+                    <div
+                        class="flashcard-back flex flex-col justify-center items-center p-xl text-center bg-primary-container/5 dark:bg-slate-850 rounded-[24px]">
+                        <span class="material-symbols-outlined text-secondary text-3xl mb-md">auto_awesome</span>
+                        <p class="text-lg text-on-surface dark:text-slate-200 font-body-md" id="card-back-text">
+                            Definition</p>
+                        <p
+                            class="text-xs text-on-surface-variant dark:text-slate-400 mt-8 uppercase tracking-wider font-bold">
+                            Show Front</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Deck Controls -->
+            <div class="flex justify-between items-center gap-md">
+                <button onclick="prevCard()"
+                    class="px-md py-sm rounded-xl border border-outline-variant dark:border-slate-700 text-on-surface dark:text-slate-350 hover:bg-slate-100 dark:hover:bg-slate-800 font-bold transition-all flex items-center gap-xs">
+                    <span class="material-symbols-outlined text-sm">arrow_back</span>
+                    Prev
+                </button>
+
+                <div class="flex gap-sm">
+                    <button onclick="markCard('known')"
+                        class="px-lg py-sm rounded-xl bg-success-green/10 hover:bg-success-green/20 text-success-green font-bold text-sm transition-colors">Mark
+                        Known</button>
+                    <button onclick="markCard('review')"
+                        class="px-lg py-sm rounded-xl bg-warning-orange/10 hover:bg-warning-orange/20 text-warning-orange font-bold text-sm transition-colors">Needs
+                        Review</button>
+                </div>
+
+                <button onclick="nextCard()"
+                    class="px-md py-sm rounded-xl border border-outline-variant dark:border-slate-700 text-on-surface dark:text-slate-350 hover:bg-slate-100 dark:hover:bg-slate-800 font-bold transition-all flex items-center gap-xs">
+                    Next
+                    <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                </button>
+            </div>
+        </div>
+        {% elif note %}
+        <div
+            class="glass-card rounded-[16px] p-xl text-center py-16 space-y-md border border-outline-variant/20 dark:border-slate-800">
+            <span
+                class="material-symbols-outlined text-5xl text-on-surface-variant dark:text-slate-400 animate-pulse">style</span>
+            <h3 class="font-headline-md text-on-surface dark:text-slate-200">No Flashcard Decks Available</h3>
+            <p class="text-on-surface-variant dark:text-slate-400 max-w-md mx-auto">Assemble flashcards using AI to
+                build study cycles with active recall methods.</p>
+            <button onclick="generateFlashcards('{{ note.id }}')"
+                class="primary-gradient text-white px-xl py-md rounded-xl font-bold flex items-center justify-center gap-xs mx-auto hover:scale-105 active:scale-95 transition-transform">
+                <span class="material-symbols-outlined">auto_awesome</span>
+                Synthesize Flashcards
+            </button>
+        </div>
+        {% else %}
+        <div
+            class="glass-card rounded-[16px] p-xl text-center py-16 space-y-md border border-outline-variant/20 dark:border-slate-800">
+            <span
+                class="material-symbols-outlined text-5xl text-on-surface-variant dark:text-slate-400 animate-pulse">style</span>
+            <h3 class="font-headline-md text-on-surface dark:text-slate-200">No PDF Materials Found</h3>
+            <p class="text-on-surface-variant dark:text-slate-400 max-w-md mx-auto">Upload PDF notes first to generate
+                smart recall card decks.</p>
+            <a href="{{ url_for('main.upload') }}"
+                class="primary-gradient text-white px-xl py-md rounded-xl font-bold flex items-center justify-center gap-xs mx-auto hover:scale-105 active:scale-95 transition-transform w-fit">
+                <span class="material-symbols-outlined">upload_file</span>
+                Upload PDF Note
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+{% if flashcards and cards_data %}
+<script>
+    // Load flashcards array safely from Jinja
+    const cards = {{ cards_data | tojson | safe }};
+    let currentIndex = 0;
+    let cardFlipped = false;
+
+    window.addEventListener('DOMContentLoaded', () => {
+        loadCard(0);
+    });
+
+    function loadCard(index) {
+        currentIndex = index;
+        cardFlipped = false;
+
+        // Remove flipped class from UI
+        document.getElementById('card-inner-element').classList.remove('flashcard-flipped');
+
+        // Update indicators
+        document.getElementById('flashcard-index-text').innerText = `CARD ${index + 1} OF ${cards.length}`;
+        document.getElementById('card-front-text').innerText = cards[index].front;
+        document.getElementById('card-back-text').innerText = cards[index].back;
+    }
+
+    function flipCard() {
+        cardFlipped = !cardFlipped;
+        document.getElementById('card-inner-element').classList.toggle('flashcard-flipped', cardFlipped);
+    }
+
+    function prevCard() {
+        if (currentIndex > 0) {
+            loadCard(currentIndex - 1);
+        }
+    }
+
+    function nextCard() {
+        if (currentIndex < cards.length - 1) {
+            loadCard(currentIndex + 1);
+        }
+    }
+
+    function markCard(type) {
+        alert(`Card marked as: ${type}`);
+        if (currentIndex < cards.length - 1) {
+            nextCard();
+        }
+    }
+</script>
+{% endif %}
+
+<script>
+    function generateFlashcards(noteId) {
+        const btn = document.querySelector('button[onclick^="generateFlashcards"]');
+        if (btn) btn.disabled = true;
+
+        fetch(`/ai/flashcards/generate/${noteId}`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    alert('Flashcard deck synthesized successfully!');
+                    window.location.reload();
+                } else {
+                    alert('Generation failed: ' + (data.error || 'Unknown error'));
+                    if (btn) btn.disabled = false;
+                }
+            })
+            .catch(err => {
+                console.error(err);
+                if (btn) btn.disabled = false;
+            });
+    }
+</script>
+{% endblock %}

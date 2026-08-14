@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}My Notes | AI Smart Study Assistant{% endblock %}
+
+{% block content %}
+<div class="space-y-lg">
+    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-md">
+        <div>
+            <h2 class="font-headline-lg text-on-surface dark:text-slate-100">My Study Library</h2>
+            <p class="text-on-surface-variant dark:text-slate-400">Manage all your imported notes and invoke AI learning routines.</p>
+        </div>
+        <a href="{{ url_for('main.upload') }}" class="primary-gradient text-white px-lg py-sm rounded-xl font-bold flex items-center gap-xs hover:scale-105 active:scale-95 transition-transform shadow-lg">
+            <span class="material-symbols-outlined">add</span>
+            Upload Note
+        </a>
+    </div>
+
+    <!-- Notes Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-md">
+        {% for note in notes %}
+            <div class="glass-card p-lg rounded-[16px] hover:-translate-y-1 transition-all flex flex-col justify-between h-48 border border-outline-variant/20 dark:border-slate-800 note-card-element"
+                 data-title="{{ note.filename }}">
+                <div>
+                    <div class="flex justify-between items-start mb-sm">
+                        <span class="material-symbols-outlined text-red-500 text-3xl">picture_as_pdf</span>
+                        <form action="{{ url_for('main.delete_note', note_id=note.id) }}" method="POST" onsubmit="return confirm('Delete this note?');">
+                            <button type="submit" class="text-on-surface-variant hover:text-error transition-colors p-1">
+                                <span class="material-symbols-outlined text-sm">delete</span>
+                            </button>
+                        </form>
+                    </div>
+                    <h4 class="font-bold truncate text-on-surface dark:text-slate-200 mb-base" title="{{ note.filename }}">{{ note.filename }}</h4>
+                    <p class="text-xs text-on-surface-variant dark:text-slate-400">Added: {{ note.upload_time }} • {{ note.file_size }}</p>
+                </div>
+                
+                <div class="grid grid-cols-3 gap-xs pt-sm border-t border-outline-variant/10 dark:border-slate-850">
+                    <a href="{{ url_for('ai.summary', note_id=note.id) }}" class="py-1 rounded bg-primary/5 hover:bg-primary/10 dark:bg-blue-500/10 dark:hover:bg-blue-500/20 text-[11px] font-bold text-primary dark:text-blue-400 transition-colors text-center block">Summary</a>
+                    <a href="{{ url_for('ai.quiz', note_id=note.id) }}" class="py-1 rounded bg-secondary/5 hover:bg-secondary/10 dark:bg-purple-500/10 dark:hover:bg-purple-500/20 text-[11px] font-bold text-secondary dark:text-purple-400 transition-colors text-center block">Quiz</a>
+                    <a href="{{ url_for('ai.flashcards', note_id=note.id) }}" class="py-1 rounded bg-warning-orange/5 hover:bg-warning-orange/10 dark:bg-orange-500/10 dark:hover:bg-orange-500/20 text-[11px] font-bold text-warning-orange dark:text-orange-400 transition-colors text-center block">Flashcards</a>
+                </div>
+            </div>
+        {% else %}
+            <div class="col-span-full py-xl text-center text-on-surface-variant dark:text-slate-400">
+                No PDFs uploaded yet. Upload a PDF first.
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

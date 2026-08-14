@@ -1,0 +1,153 @@
+{% extends 'base.html' %}
+
+{% block title %}AI Summary | AI Smart Study Assistant{% endblock %}
+
+{% block content %}
+<div class="space-y-lg">
+    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-md">
+        <div>
+            <h2 class="font-headline-lg text-on-surface dark:text-slate-100">AI Cognitive Summaries</h2>
+            <p class="text-on-surface-variant dark:text-slate-400">Deep core concept breakdowns mapped by AI Smart Study Assistant.</p>
+        </div>
+        
+        {% if all_notes %}
+            <div class="flex items-center gap-sm">
+                <label class="font-bold text-xs uppercase text-on-surface-variant dark:text-slate-400">Active Document:</label>
+                <select onchange="if(this.value) location.href='/ai/summary/' + this.value" class="rounded-lg bg-white dark:bg-slate-800 border-outline-variant dark:border-slate-700 text-sm py-1.5 focus:ring-primary dark:text-slate-200">
+                    {% for n in all_notes %}
+                        <option value="{{ n.id }}" {% if n.id == note.id %}selected{% endif %}>{{ n.filename }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        {% endif %}
+    </div>
+
+    <div id="summary-content">
+        {% if summary %}
+            <div class="glass-card rounded-[16px] p-xl space-y-lg border border-outline-variant/20 dark:border-slate-800">
+                <div class="flex items-center justify-between border-b border-outline-variant/10 dark:border-slate-850 pb-md">
+                    <div class="flex items-center gap-sm">
+                        <span class="material-symbols-outlined text-primary dark:text-blue-400 text-3xl">auto_awesome</span>
+                        <h3 class="font-headline-md text-on-surface dark:text-slate-100">{{ summary.title }}</h3>
+                    </div>
+                    <button onclick="regenerateSummary('{{ note.id }}')" class="px-md py-1 text-xs border border-outline-variant dark:border-slate-700 text-on-surface-variant dark:text-slate-350 hover:bg-slate-100 dark:hover:bg-slate-850 font-bold rounded-lg transition-all flex items-center gap-1">
+                        <span class="material-symbols-outlined text-sm">refresh</span> Regenerate
+                    </button>
+                </div>
+                
+                <!-- Main Takeaways -->
+                <div class="space-y-sm">
+                    <h4 class="font-bold text-on-surface dark:text-slate-200 flex items-center gap-xs">
+                        <span class="material-symbols-outlined text-primary text-lg">star</span>
+                        Key Takeaways
+                    </h4>
+                    <ul class="space-y-md">
+                        {% for point in summary.takeaways %}
+                            <li class="flex items-start gap-sm text-on-surface-variant dark:text-slate-350">
+                                <span class="material-symbols-outlined text-primary dark:text-blue-400 mt-0.5 text-base" style="font-variation-settings: 'FILL' 1;">stars</span>
+                                <span>{{ point }}</span>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+
+                <!-- Main Topics Breakdown -->
+                {% if summary.main_topics %}
+                <div class="space-y-md pt-md border-t border-outline-variant/10 dark:border-slate-850">
+                    <h4 class="font-bold text-on-surface dark:text-slate-200 flex items-center gap-xs">
+                        <span class="material-symbols-outlined text-secondary text-lg">topic</span>
+                        Main Topics in PDF
+                    </h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+                        {% for topic in summary.main_topics %}
+                            <div class="p-md rounded-xl bg-white/60 dark:bg-slate-800/60 border border-outline-variant/20 dark:border-slate-750 space-y-xs">
+                                <h5 class="font-bold text-sm text-primary dark:text-blue-400">{{ topic.title if topic.title else topic }}</h5>
+                                {% if topic.keyPoints %}
+                                    <ul class="space-y-1 pl-xs">
+                                        {% for kp in topic.keyPoints %}
+                                            <li class="text-xs text-on-surface-variant dark:text-slate-350 flex items-start gap-1">
+                                                <span class="text-secondary font-bold">•</span>
+                                                <span>{{ kp }}</span>
+                                            </li>
+                                        {% endfor %}
+                                    </ul>
+                                {% endif %}
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Abstract Summary -->
+                <div class="space-y-sm pt-md border-t border-outline-variant/10 dark:border-slate-850">
+                    <h4 class="font-bold text-on-surface dark:text-slate-200 flex items-center gap-xs">
+                        <span class="material-symbols-outlined text-tertiary text-lg">menu_book</span>
+                        Abstract Summary
+                    </h4>
+                    <p class="text-on-surface-variant dark:text-slate-300 leading-relaxed font-body-md">{{ summary.summary_text }}</p>
+                </div>
+                
+                <div class="flex gap-md pt-lg">
+                    <a href="{{ url_for('ai.quiz', note_id=note.id) }}" class="primary-gradient text-white px-lg py-sm rounded-xl font-bold hover:scale-105 active:scale-95 transition-transform flex items-center gap-xs">
+                        <span class="material-symbols-outlined">quiz</span>
+                        Take AI Quiz
+                    </a>
+                    <a href="{{ url_for('ai.flashcards', note_id=note.id) }}" class="px-lg py-sm rounded-xl border border-outline-variant dark:border-slate-700 text-on-surface dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 font-bold transition-all text-center">
+                        Review Flashcards
+                    </a>
+                </div>
+            </div>
+        {% elif note %}
+            <div class="glass-card rounded-[16px] p-xl text-center py-16 space-y-md border border-outline-variant/20 dark:border-slate-800">
+                <span class="material-symbols-outlined text-5xl text-on-surface-variant dark:text-slate-400 animate-pulse">psychology</span>
+                <h3 class="font-headline-md text-on-surface dark:text-slate-200">No AI Summary Created</h3>
+                <p class="text-on-surface-variant dark:text-slate-400 max-w-md mx-auto">We haven't compiled a summary for this document yet. Click the button below to generate it instantly.</p>
+                <button onclick="regenerateSummary('{{ note.id }}')" class="primary-gradient text-white px-xl py-md rounded-xl font-bold flex items-center justify-center gap-xs mx-auto hover:scale-105 active:scale-95 transition-transform">
+                    <span class="material-symbols-outlined">auto_awesome</span>
+                    Generate AI Summary
+                </button>
+            </div>
+        {% else %}
+            <div class="glass-card rounded-[16px] p-xl text-center py-16 space-y-md border border-outline-variant/20 dark:border-slate-800">
+                <span class="material-symbols-outlined text-5xl text-on-surface-variant dark:text-slate-400 animate-pulse">description</span>
+                <h3 class="font-headline-md text-on-surface dark:text-slate-200">No PDF Materials Found</h3>
+                <p class="text-on-surface-variant dark:text-slate-400 max-w-md mx-auto">Upload a textbook or class study note PDF to generate AI cognitive summaries.</p>
+                <a href="{{ url_for('main.upload') }}" class="primary-gradient text-white px-xl py-md rounded-xl font-bold flex items-center justify-center gap-xs mx-auto hover:scale-105 active:scale-95 transition-transform w-fit">
+                    <span class="material-symbols-outlined">upload_file</span>
+                    Upload PDF Note
+                </a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    function regenerateSummary(noteId) {
+        const btn = document.querySelector('button[onclick^="regenerateSummary"]');
+        if (btn) btn.disabled = true;
+        
+        fetch(`/ai/summary/generate/${noteId}`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {
+                alert('AI Summary generated successfully!');
+                window.location.reload();
+            } else {
+                alert('Generation failed: ' + (data.error || 'Unknown error'));
+                if (btn) btn.disabled = false;
+            }
+        })
+        .catch(err => {
+            console.error(err);
+            if (btn) btn.disabled = false;
+        });
+    }
+</script>
+{% endblock %}

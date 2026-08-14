@@ -1,0 +1,204 @@
+{% extends 'auth_base.html' %}
+
+{% block title %}Register | AI Smart Study Assistant{% endblock %}
+
+{% block content %}
+<div class="glass-card rounded-xl p-lg md:p-xl relative overflow-hidden">
+    <div class="flex flex-col items-center mb-xl">
+        <div class="w-24 h-24 rounded-full overflow-hidden mb-md border-4 border-white dark:border-slate-800 shadow-sm">
+            <img alt="AI Student Illustration" class="w-full h-full object-cover"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDiRA3kxRUp3EtY8oIkZsfNa1mzKBKZ-ZyQ9uR1iltMRwmoJgGA1IcDzpJahU7kd3YHUPapnKL6S_88eCGCnnwXetC6DBwua-S9xcNL_OTvWR_1pYH2Ca6300Go0KhTQhpcPnqAkHvaKdUfP5ub4MQGfKshYtfBOPQK_IldPrhPRDI8e2v0HdtyCL_bKxTHADFt9e4jPG7OkGEaUyRGGjfUwUWyyLn-u27iMDr6weIyA8Fi2gUL3o9RZE-ZudFj2NBLLCac5_qDaHU" />
+        </div>
+        <h2
+            class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-center text-on-surface dark:text-slate-100">
+            Join our Learning Community</h2>
+        <p class="text-on-surface-variant dark:text-slate-400 text-center mt-xs font-body-md">Empower your academic
+            journey with AI.</p>
+    </div>
+
+    <form class="space-y-lg" method="POST" id="registrationForm">
+        {{ form.hidden_tag() }}
+
+        <!-- Full Name -->
+        <div class="space-y-xs">
+            <label class="font-label-md text-on-surface-variant dark:text-slate-350 px-1" for="fullName">Full
+                Name</label>
+            <div
+                class="relative flex items-center bg-white/50 dark:bg-slate-800 border border-outline-variant dark:border-slate-700 rounded-lg px-md py-sm transition-all input-focus">
+                <span class="material-symbols-outlined text-outline mr-sm">person</span>
+                {{ form.fullName(class="bg-transparent border-none focus:ring-0 w-full text-body-md dark:text-slate-100
+                placeholder-slate-400 p-0", placeholder="Jane Doe") }}
+            </div>
+            {% for error in form.fullName.errors %}
+            <p class="text-error dark:text-rose-400 font-label-sm mt-1">{{ error }}</p>
+            {% endfor %}
+        </div>
+
+        <!-- Email Address -->
+        <div class="space-y-xs">
+            <label class="font-label-md text-on-surface-variant dark:text-slate-355 px-1" for="email">Email
+                Address</label>
+            <div
+                class="relative flex items-center bg-white/50 dark:bg-slate-800 border border-outline-variant dark:border-slate-700 rounded-lg px-md py-sm transition-all input-focus">
+                <span class="material-symbols-outlined text-outline mr-sm">mail</span>
+                {{ form.email(class="bg-transparent border-none focus:ring-0 w-full text-body-md dark:text-slate-100
+                placeholder-slate-400 p-0", placeholder="jane@university.edu") }}
+            </div>
+            {% for error in form.email.errors %}
+            <p class="text-error dark:text-rose-400 font-label-sm mt-1">{{ error }}</p>
+            {% endfor %}
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+            <!-- Phone -->
+            <div class="space-y-xs">
+                <label class="font-label-md text-on-surface-variant dark:text-slate-350 px-1" for="phone">Phone
+                    Number</label>
+                <div
+                    class="relative flex items-center bg-white/50 dark:bg-slate-800 border border-outline-variant dark:border-slate-700 rounded-lg px-md py-sm transition-all input-focus">
+                    <span class="material-symbols-outlined text-outline mr-sm">phone</span>
+                    {{ form.phone(class="bg-transparent border-none focus:ring-0 w-full text-body-md dark:text-slate-100
+                    placeholder-slate-400 p-0", placeholder="+1-555-0199") }}
+                </div>
+                {% for error in form.phone.errors %}
+                <p class="text-error dark:text-rose-400 font-label-sm mt-1">{{ error }}</p>
+                {% endfor %}
+            </div>
+
+            <!-- College -->
+            <div class="space-y-xs">
+                <label class="font-label-md text-on-surface-variant dark:text-slate-350 px-1" for="college">College /
+                    University</label>
+                <div
+                    class="relative flex items-center bg-white/50 dark:bg-slate-800 border border-outline-variant dark:border-slate-700 rounded-lg px-md py-sm transition-all input-focus">
+                    <span class="material-symbols-outlined text-outline mr-sm">school</span>
+                    {{ form.college(class="bg-transparent border-none focus:ring-0 w-full text-body-md
+                    dark:text-slate-100 placeholder-slate-400 p-0", placeholder="University of Science") }}
+                </div>
+                {% for error in form.college.errors %}
+                <p class="text-error dark:text-rose-400 font-label-sm mt-1">{{ error }}</p>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+            <!-- Course -->
+            <div class="space-y-xs">
+                <label class="font-label-md text-on-surface-variant dark:text-slate-350 px-1" for="course">Course /
+                    Major</label>
+                <div
+                    class="relative flex items-center bg-white/50 dark:bg-slate-800 border border-outline-variant dark:border-slate-700 rounded-lg px-md py-sm transition-all input-focus">
+                    <span class="material-symbols-outlined text-outline mr-sm">book</span>
+                    {{ form.course(class="bg-transparent border-none focus:ring-0 w-full text-body-md
+                    dark:text-slate-100 placeholder-slate-400 p-0", placeholder="Computer Science") }}
+                </div>
+                {% for error in form.course.errors %}
+                <p class="text-error dark:text-rose-400 font-label-sm mt-1">{{ error }}</p>
+                {% endfor %}
+            </div>
+
+            <!-- Year -->
+            <div class="space-y-xs">
+                <label class="font-label-md text-on-surface-variant dark:text-slate-355 px-1" for="year">Year of
+                    Study</label>
+                <div
+                    class="relative flex items-center bg-white/50 dark:bg-slate-800 border border-outline-variant dark:border-slate-700 rounded-lg px-md py-sm transition-all input-focus">
+                    <span class="material-symbols-outlined text-outline mr-sm">calendar_today</span>
+                    {{ form.year(class="bg-transparent border-none focus:ring-0 w-full text-body-md dark:text-slate-100
+                    placeholder-slate-400 p-0", placeholder="Sophomore / Year 2") }}
+                </div>
+                {% for error in form.year.errors %}
+                <p class="text-error dark:text-rose-400 font-label-sm mt-1">{{ error }}</p>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+            <!-- Password -->
+            <div class="space-y-xs">
+                <label class="font-label-md text-on-surface-variant dark:text-slate-355 px-1"
+                    for="password">Password</label>
+                <div
+                    class="relative flex items-center bg-white/50 dark:bg-slate-800 border border-outline-variant dark:border-slate-700 rounded-lg px-md py-sm transition-all input-focus">
+                    <span class="material-symbols-outlined text-outline mr-sm">lock</span>
+                    {{ form.password(class="bg-transparent border-none focus:ring-0 w-full text-body-md
+                    dark:text-slate-100 placeholder-slate-400 p-0", placeholder="••••••••",
+                    oninput="checkStrength(this.value)") }}
+                </div>
+                <!-- Strength Meter -->
+                <div class="h-1.5 w-full bg-surface-container dark:bg-slate-700 rounded-full mt-xs overflow-hidden">
+                    <div class="h-full w-0 password-strength-bar" id="strengthBar"></div>
+                </div>
+                <span class="text-xs font-label-sm text-outline dark:text-slate-400" id="strengthText">Enter a strong
+                    password</span>
+                {% for error in form.password.errors %}
+                <p class="text-error dark:text-rose-400 font-label-sm mt-1">{{ error }}</p>
+                {% endfor %}
+            </div>
+
+            <!-- Confirm Password -->
+            <div class="space-y-xs">
+                <label class="font-label-md text-on-surface-variant dark:text-slate-355 px-1"
+                    for="confirmPassword">Confirm Password</label>
+                <div
+                    class="relative flex items-center bg-white/50 dark:bg-slate-800 border border-outline-variant dark:border-slate-700 rounded-lg px-md py-sm transition-all input-focus">
+                    <span class="material-symbols-outlined text-outline mr-sm">lock</span>
+                    {{ form.confirmPassword(class="bg-transparent border-none focus:ring-0 w-full text-body-md
+                    dark:text-slate-100 placeholder-slate-400 p-0", placeholder="••••••••") }}
+                </div>
+                {% for error in form.confirmPassword.errors %}
+                <p class="text-error dark:text-rose-400 font-label-sm mt-1">{{ error }}</p>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- CTA Buttons -->
+        <div class="flex flex-col gap-md pt-md">
+            {{ form.submit(class="primary-gradient text-white font-headline-md py-md rounded-xl shadow-lg transition-all
+            transform active:scale-95 cursor-pointer shimmer-btn") }}
+            <a class="text-center py-md border border-primary text-primary dark:border-blue-400 dark:text-blue-400 font-label-md rounded-xl hover:bg-primary/5 transition-colors"
+                href="{{ url_for('auth.login') }}">
+                Back to Login
+            </a>
+        </div>
+    </form>
+
+    <p class="text-center mt-xl font-body-md text-on-surface-variant dark:text-slate-400">
+        Already have an account? <a class="text-primary dark:text-blue-400 font-bold hover:underline"
+            href="{{ url_for('auth.login') }}">Login</a>
+    </p>
+</div>
+
+<script>
+    function checkStrength(password) {
+        const bar = document.getElementById('strengthBar');
+        const text = document.getElementById('strengthText');
+        let strength = 0;
+
+        if (password.length > 5) strength += 20;
+        if (password.length > 8) strength += 20;
+        if (/[A-Z]/.test(password)) strength += 20;
+        if (/[0-9]/.test(password)) strength += 20;
+        if (/[^A-Za-z0-9]/.test(password)) strength += 20;
+
+        bar.style.width = strength + '%';
+
+        if (strength <= 40) {
+            bar.classList.add('bg-error');
+            bar.classList.remove('bg-orange-400', 'bg-green-500');
+            text.innerText = 'Weak password';
+            text.className = 'text-xs font-label-sm text-error';
+        } else if (strength <= 80) {
+            bar.classList.add('bg-orange-400');
+            bar.classList.remove('bg-error', 'bg-green-500');
+            text.innerText = 'Fairly strong';
+            text.className = 'text-xs font-label-sm text-orange-400';
+        } else {
+            bar.classList.add('bg-green-500');
+            bar.classList.remove('bg-error', 'bg-orange-400');
+            text.innerText = 'Highly secure';
+            text.className = 'text-xs font-label-sm text-green-500';
+        }
+    }
+</script>
+{% endblock %}

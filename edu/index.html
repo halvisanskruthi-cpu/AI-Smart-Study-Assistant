@@ -1,0 +1,2313 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Luminous Academia | AI Smart Study Assistant</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-fixed": "#eaddff",
+                    "primary-fixed-dim": "#b4c5ff",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-variant": "#e0e3e5",
+                    "outline-variant": "#c3c6d7",
+                    "on-tertiary": "#ffffff",
+                    "surface-dim": "#d8dadc",
+                    "surface-container-highest": "#e0e3e5",
+                    "tertiary-fixed-dim": "#8bd1e3",
+                    "on-surface-variant": "#434655",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-fixed-variant": "#5a00c6",
+                    "surface-tint": "#0053db",
+                    "on-secondary-container": "#fffbff",
+                    "background": "#f7f9fb",
+                    "error-container": "#ffdad6",
+                    "gradient-start": "#2563EB",
+                    "secondary-fixed-dim": "#d2bbff",
+                    "on-surface": "#191c1e",
+                    "surface-container-high": "#e6e8ea",
+                    "surface": "#f7f9fb",
+                    "on-tertiary-container": "#d5f5ff",
+                    "inverse-surface": "#2d3133",
+                    "error-red": "#BA1A1A",
+                    "surface-container-low": "#f2f4f6",
+                    "primary-container": "#2563eb",
+                    "on-primary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "success-green": "#22C55E",
+                    "outline": "#737686",
+                    "on-background": "#191c1e",
+                    "primary": "#004ac6",
+                    "inverse-on-surface": "#eff1f3",
+                    "on-primary-container": "#eeefff",
+                    "tertiary-fixed": "#aaedff",
+                    "on-error": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "surface-container": "#eceef0",
+                    "tertiary": "#005d6d",
+                    "on-secondary-fixed": "#25005a",
+                    "secondary-container": "#8b4bfc",
+                    "inverse-primary": "#b4c5ff",
+                    "gradient-end": "#7C3AED",
+                    "tertiary-container": "#2b7687",
+                    "on-tertiary-fixed": "#001f26",
+                    "surface-bright": "#f7f9fb",
+                    "glass-surface": "rgba(255, 255, 255, 0.7)",
+                    "on-tertiary-fixed-variant": "#004e5c",
+                    "on-primary-fixed": "#00174b",
+                    "primary-fixed": "#dbe1ff",
+                    "secondary": "#712ae2",
+                    "on-primary-fixed-variant": "#003ea8",
+                    "warning-orange": "#FB923C"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "16px",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-padding": "20px",
+                    "base": "4px",
+                    "gutter": "16px",
+                    "xs": "8px",
+                    "sm": "12px",
+                    "md": "16px",
+                    "lg": "24px",
+                    "xl": "32px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "body-md": ["Inter"],
+                    "display-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            backdrop-filter: blur(20px);
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 12px 32px rgba(37, 99, 235, 0.08);
+        }
+        .dark .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+        }
+        .primary-gradient {
+            background: linear-gradient(135deg, #2563EB 0%, #7C3AED 100%);
+        }
+        .primary-gradient:hover {
+            opacity: 0.95;
+            transform: scale(1.01);
+        }
+        .input-focus:focus-within {
+            border-color: #2563EB;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+        }
+        .password-strength-bar {
+            transition: width 0.3s ease-in-out, background-color 0.3s ease-in-out;
+        }
+        .shimmer-btn {
+            position: relative;
+            overflow: hidden;
+        }
+        .shimmer-btn::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.25), transparent);
+            transform: rotate(45deg);
+            transition: 0.6s;
+        }
+        .shimmer-btn:hover::after {
+            left: 120%;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c3c6d7;
+            border-radius: 10px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #475569;
+        }
+        /* 3D Flashcard styles */
+        .flashcard-container {
+            perspective: 1000px;
+        }
+        .flashcard-inner {
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .flashcard-flipped {
+            transform: rotateY(180deg);
+        }
+        .flashcard-front, .flashcard-back {
+            backface-visibility: hidden;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        .flashcard-back {
+            transform: rotateY(180deg);
+        }
+    </style>
+</head>
+<body class="bg-background dark:bg-[#0f172a] font-body-md text-on-background dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-300">
+
+    <!-- Ambient background glows -->
+    <div class="absolute top-[-10%] right-[-10%] w-[400px] h-[400px] bg-primary/10 dark:bg-primary/5 rounded-full blur-[120px] pointer-events-none z-0"></div>
+    <div class="absolute bottom-[-10%] left-[-10%] w-[400px] h-[400px] bg-secondary/10 dark:bg-secondary/5 rounded-full blur-[120px] pointer-events-none z-0"></div>
+
+    <!-- MAIN NAV WRAPPER (HIDDEN FOR LOGIN/REGISTER) -->
+    <div id="app-layout" class="hidden flex-1 flex flex-col md:flex-row relative z-10">
+        <!-- Sidebar Navigation -->
+        <aside id="sidebar-nav" class="hidden md:flex flex-col h-screen left-0 sticky w-64 bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl py-lg gap-sm border-r border-outline-variant/30 dark:border-slate-800 z-50">
+            <div class="px-lg mb-xl flex items-center gap-xs">
+                <span class="material-symbols-outlined text-primary text-headline-md font-bold">school</span>
+                <h1 class="font-headline-md text-headline-md text-primary dark:text-blue-400 font-bold bg-clip-text text-transparent bg-gradient-to-r from-primary via-secondary to-tertiary">Luminous</h1>
+            </div>
+            <div class="px-lg mb-lg flex items-center gap-md">
+                <div class="w-10 h-10 rounded-full bg-primary-fixed overflow-hidden border border-primary/20">
+                    <img id="user-avatar" class="w-full h-full object-cover" alt="User Profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDiRA3kxRUp3EtY8oIkZsfNa1mzKBKZ-ZyQ9uR1iltMRwmoJgGA1IcDzpJahU7kd3YHUPapnKL6S_88eCGCnnwXetC6DBwua-S9xcNL_OTvWR_1pYH2Ca6300Go0KhTQhpcPnqAkHvaKdUfP5ub4MQGfKshYtfBOPQK_IldPrhPRDI8e2v0HdtyCL_bKxTHADFt9e4jPG7OkGEaUyRGGjfUwUWyyLn-u27iMDr6weIyA8Fi2gUL3o9RZE-ZudFj2NBLLCac5_qDaHU"/>
+                </div>
+                <div>
+                    <div class="flex items-center gap-1">
+                        <p id="user-name-display" class="font-label-md text-label-md font-bold text-on-surface dark:text-slate-200">Alex Rivers</p>
+                        <span id="admin-badge" class="hidden text-[10px] bg-secondary/20 text-secondary dark:text-purple-300 font-bold px-1.5 py-0.25 rounded-md">Admin</span>
+                    </div>
+                    <p id="user-role-display" class="text-xs text-on-surface-variant dark:text-slate-400">AI Scholar</p>
+                </div>
+            </div>
+            <nav class="flex-1 overflow-y-auto px-md space-y-1">
+                <button onclick="navigateTo('dashboard')" id="nav-dashboard" class="w-full flex items-center gap-md px-md py-sm rounded-xl text-primary font-bold bg-primary-container/10 dark:bg-primary-container/20 border-r-4 border-primary transition-transform active:translate-x-1">
+                    <span class="material-symbols-outlined">dashboard</span>
+                    <span class="font-label-md text-label-md">Dashboard</span>
+                </button>
+                <button onclick="navigateTo('upload-notes')" id="nav-upload-notes" class="w-full flex items-center gap-md px-md py-sm rounded-xl text-on-surface-variant dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-slate-800 transition-all">
+                    <span class="material-symbols-outlined">upload_file</span>
+                    <span class="font-label-md text-label-md">Upload Notes</span>
+                </button>
+                <button onclick="navigateTo('my-notes')" id="nav-my-notes" class="w-full flex items-center gap-md px-md py-sm rounded-xl text-on-surface-variant dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-slate-800 transition-all">
+                    <span class="material-symbols-outlined">description</span>
+                    <span class="font-label-md text-label-md">My Notes</span>
+                </button>
+                <button onclick="navigateTo('ai-summary')" id="nav-ai-summary" class="w-full flex items-center gap-md px-md py-sm rounded-xl text-on-surface-variant dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-slate-800 transition-all">
+                    <span class="material-symbols-outlined">psychology</span>
+                    <span class="font-label-md text-label-md">AI Summary</span>
+                </button>
+                <button onclick="navigateTo('ai-quiz')" id="nav-ai-quiz" class="w-full flex items-center gap-md px-md py-sm rounded-xl text-on-surface-variant dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-slate-800 transition-all">
+                    <span class="material-symbols-outlined">quiz</span>
+                    <span class="font-label-md text-label-md">AI Quiz</span>
+                </button>
+                <button onclick="navigateTo('flashcards')" id="nav-flashcards" class="w-full flex items-center gap-md px-md py-sm rounded-xl text-on-surface-variant dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-slate-800 transition-all">
+                    <span class="material-symbols-outlined">style</span>
+                    <span class="font-label-md text-label-md">Flashcards</span>
+                </button>
+                <button onclick="navigateTo('study-planner')" id="nav-study-planner" class="w-full flex items-center gap-md px-md py-sm rounded-xl text-on-surface-variant dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-slate-800 transition-all">
+                    <span class="material-symbols-outlined">calendar_month</span>
+                    <span class="font-label-md text-label-md">Study Planner</span>
+                </button>
+                <button onclick="navigateTo('performance')" id="nav-performance" class="w-full flex items-center gap-md px-md py-sm rounded-xl text-on-surface-variant dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-slate-800 transition-all">
+                    <span class="material-symbols-outlined">monitoring</span>
+                    <span class="font-label-md text-label-md">Performance</span>
+                </button>
+                <div class="pt-lg pb-sm px-md opacity-40">
+                    <hr class="border-outline-variant dark:border-slate-800"/>
+                </div>
+                <button onclick="navigateTo('settings')" id="nav-settings" class="w-full flex items-center gap-md px-md py-sm rounded-xl text-on-surface-variant dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-slate-800 transition-all">
+                    <span class="material-symbols-outlined">settings</span>
+                    <span class="font-label-md text-label-md">Settings</span>
+                </button>
+                <button onclick="logout()" class="w-full flex items-center gap-md px-md py-sm rounded-xl text-error dark:text-rose-400 hover:bg-error-container/10 transition-all">
+                    <span class="material-symbols-outlined">logout</span>
+                    <span class="font-label-md text-label-md">Logout</span>
+                </button>
+            </nav>
+            <div class="px-md mt-lg">
+                <button onclick="navigateTo('upload-notes')" class="w-full primary-gradient text-white py-md rounded-xl font-bold flex items-center justify-center gap-xs hover:scale-[1.02] active:scale-95 transition-transform shadow-lg shimmer-btn">
+                    <span class="material-symbols-outlined text-md">add</span>
+                    <span class="font-label-md text-label-md">New Session</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="flex-grow flex flex-col relative overflow-x-hidden min-h-screen">
+            <!-- TopNavBar (Sticky) -->
+            <header class="docked full-width top-0 sticky z-40 backdrop-blur-xl bg-white/70 dark:bg-slate-900/70 border-b border-outline-variant/30 dark:border-slate-800/80 shadow-[0_12px_32px_rgba(37,99,235,0.06)]">
+                <div class="flex justify-between items-center w-full px-lg py-md max-w-7xl mx-auto">
+                    <div class="flex items-center gap-lg">
+                        <button onclick="toggleMobileMenu()" class="md:hidden text-primary dark:text-blue-400 p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-850">
+                            <span class="material-symbols-outlined">menu</span>
+                        </button>
+                        <div class="relative group hidden sm:block">
+                            <span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-on-surface-variant dark:text-slate-400">search</span>
+                            <input id="global-search" oninput="handleSearch(this.value)" class="bg-surface-container-low dark:bg-slate-800 border-none rounded-full pl-xl pr-lg py-xs w-64 focus:ring-2 focus:ring-primary/50 dark:focus:ring-blue-500/50 focus:w-80 transition-all text-sm dark:text-slate-100" placeholder="Search your notes..." type="text"/>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-md">
+                        <button onclick="toggleDarkMode()" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-primary-container/10 dark:hover:bg-slate-800 transition-colors text-on-surface-variant dark:text-slate-300">
+                            <span class="material-symbols-outlined" id="dark-mode-icon">dark_mode</span>
+                        </button>
+                        <button onclick="toggleNotificationBadge()" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-primary-container/10 dark:hover:bg-slate-800 transition-colors relative text-on-surface-variant dark:text-slate-300">
+                            <span class="material-symbols-outlined">notifications</span>
+                            <span id="notif-badge" class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+                        </button>
+                        <div onclick="navigateTo('settings')" class="w-8 h-8 rounded-full bg-primary-fixed border border-primary/20 sm:hidden overflow-hidden cursor-pointer">
+                            <img id="user-avatar-mobile" class="w-full h-full rounded-full object-cover" alt="Student profile image" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDiRA3kxRUp3EtY8oIkZsfNa1mzKBKZ-ZyQ9uR1iltMRwmoJgGA1IcDzpJahU7kd3YHUPapnKL6S_88eCGCnnwXetC6DBwua-S9xcNL_OTvWR_1pYH2Ca6300Go0KhTQhpcPnqAkHvaKdUfP5ub4MQGfKshYtfBOPQK_IldPrhPRDI8e2v0HdtyCL_bKxTHADFt9e4jPG7OkGEaUyRGGjfUwUWyyLn-u27iMDr6weIyA8Fi2gUL3o9RZE-ZudFj2NBLLCac5_qDaHU"/>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mobile Navigation Drawer -->
+                <div id="mobile-nav" class="hidden md:hidden absolute left-0 top-[60px] w-full bg-white dark:bg-slate-900 border-b border-outline-variant/30 dark:border-slate-800 flex flex-col p-md gap-xs shadow-xl z-50">
+                    <button onclick="navigateTo('dashboard'); toggleMobileMenu()" class="flex items-center gap-md px-md py-sm rounded-xl text-primary font-bold hover:bg-slate-100 dark:hover:bg-slate-800">
+                        <span class="material-symbols-outlined">dashboard</span>
+                        <span>Dashboard</span>
+                    </button>
+                    <button onclick="navigateTo('upload-notes'); toggleMobileMenu()" class="flex items-center gap-md px-md py-sm rounded-xl text-on-surface-variant dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+                        <span class="material-symbols-outlined">upload_file</span>
+                        <span>Upload Notes</span>
+                    </button>
+                    <button onclick="navigateTo('my-notes'); toggleMobileMenu()" class="flex items-center gap-md px-md py-sm rounded-xl text-on-surface-variant dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+                        <span class="material-symbols-outlined">description</span>
+                        <span>My Notes</span>
+                    </button>
+                    <button onclick="navigateTo('ai-summary'); toggleMobileMenu()" class="flex items-center gap-md px-md py-sm rounded-xl text-on-surface-variant dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+                        <span class="material-symbols-outlined">psychology</span>
+                        <span>AI Summary</span>
+                    </button>
+                    <button onclick="navigateTo('ai-quiz'); toggleMobileMenu()" class="flex items-center gap-md px-md py-sm rounded-xl text-on-surface-variant dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+                        <span class="material-symbols-outlined">quiz</span>
+                        <span>AI Quiz</span>
+                    </button>
+                    <button onclick="navigateTo('flashcards'); toggleMobileMenu()" class="flex items-center gap-md px-md py-sm rounded-xl text-on-surface-variant dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+                        <span class="material-symbols-outlined">style</span>
+                        <span>Flashcards</span>
+                    </button>
+                    <button onclick="navigateTo('study-planner'); toggleMobileMenu()" class="flex items-center gap-md px-md py-sm rounded-xl text-on-surface-variant dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+                        <span class="material-symbols-outlined">calendar_month</span>
+                        <span>Study Planner</span>
+                    </button>
+                    <button onclick="navigateTo('performance'); toggleMobileMenu()" class="flex items-center gap-md px-md py-sm rounded-xl text-on-surface-variant dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+                        <span class="material-symbols-outlined">monitoring</span>
+                        <span>Performance</span>
+                    </button>
+                    <button onclick="navigateTo('settings'); toggleMobileMenu()" class="flex items-center gap-md px-md py-sm rounded-xl text-on-surface-variant dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+                        <span class="material-symbols-outlined">settings</span>
+                        <span>Settings</span>
+                    </button>
+                    <button onclick="logout()" class="flex items-center gap-md px-md py-sm rounded-xl text-error dark:text-rose-400 hover:bg-red-55 dark:hover:bg-red-950/20">
+                        <span class="material-symbols-outlined">logout</span>
+                        <span>Logout</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- SUB-SCREENS CONTAINER -->
+            <div id="subscreen-container" class="px-container-padding py-xl max-w-7xl mx-auto w-full flex-grow relative z-10">
+                <!-- CONTENT DYNAMICALLY INJECTED BY ROUTER -->
+            </div>
+
+            <!-- Footer (Shared across logged-in screens) -->
+            <footer class="w-full mt-auto rounded-t-xl bg-surface-container-low dark:bg-slate-900 border-t border-outline-variant/30 dark:border-slate-800">
+                <div class="px-container-padding py-md border-t border-outline-variant/30 dark:border-slate-800 text-center text-on-surface-variant dark:text-slate-400 font-label-sm">
+                    © 2026 AI Smart Study Assistant. All rights reserved.
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- AUTHENTICATION WRAPPER -->
+    <div id="auth-layout" class="flex-grow flex items-center justify-center py-xl px-container-padding relative z-10">
+        <!-- Auth Content Card -->
+        <div class="w-full max-w-2xl">
+            <!-- Screen content injected here (Register / Login) -->
+            <div id="auth-screen-container"></div>
+        </div>
+    </div>
+
+    <!-- MAIN APPLICATION CODE -->
+    <script>
+        // Data Structures / Local Storage State
+        const INITIAL_STATE = {
+            currentUser: null,
+            theme: 'light',
+            notes: [
+                { id: '1', name: 'Quantum Physics.pdf', time: '2 hours ago', timestamp: Date.now() - 7200000, size: '2.4 MB' },
+                { id: '2', name: 'Organic Chemistry II.pdf', time: 'Yesterday', timestamp: Date.now() - 86400000, size: '4.1 MB' },
+                { id: '3', name: 'Macroeconomics.pdf', time: '3 days ago', timestamp: Date.now() - 259200000, size: '1.8 MB' },
+                { id: '4', name: 'Digital Ethics.pdf', time: '1 week ago', timestamp: Date.now() - 604800000, size: '3.0 MB' }
+            ],
+            summaries: {
+                '1': {
+                    title: 'Quantum Physics Overview',
+                    takeaways: [
+                        'Wave-Particle Duality states that every particle or quantum entity may be described as either a particle or a wave.',
+                        'The Heisenberg Uncertainty Principle asserts a fundamental limit to the precision with which certain pairs of physical properties of a particle can be known.',
+                        'Schrodinger Equation describes how the quantum state of a physical system changes with time.',
+                        'Quantum Entanglement is a physical phenomenon that occurs when a pair or group of particles are generated or interact in ways such that the quantum state of each particle cannot be described independently.'
+                    ],
+                    summaryText: 'Quantum mechanics is a fundamental theory in physics that provides a description of the physical properties of nature at the scale of atoms and subatomic particles. It is the foundation of all quantum physics including quantum chemistry, quantum field theory, quantum technology, and quantum information science.'
+                },
+                '2': {
+                    title: 'Organic Chemistry II Essentials',
+                    takeaways: [
+                        'Electrophilic Aromatic Substitution (EAS) is an organic reaction in which an atom, usually hydrogen, appended to an aromatic system is replaced by an electrophile.',
+                        'Carbonyl Chemistry centers on the reactivity of C=O bonds, including nucleophilic addition and nucleophilic acyl substitution.',
+                        'Spectroscopy techniques (NMR, IR, UV-Vis) are paramount in determining the molecular structure of organic compounds.',
+                        'Conjugated Diene systems exhibit unique stability and undergo addition reactions such as the Diels-Alder cycloaddition.'
+                    ],
+                    summaryText: 'Organic Chemistry II focuses on the structures, properties, composition, reactions, and preparation of carbon-containing compounds. Synthesizing complex molecules from simpler substrates represents the core academic target.'
+                }
+            },
+            quizzes: {
+                '1': [
+                    { question: 'Who formulated the Uncertainty Principle?', options: ['Albert Einstein', 'Werner Heisenberg', 'Niels Bohr', 'Erwin Schrödinger'], answer: 1 },
+                    { question: 'What equation describes the wave function of a quantum-mechanical system?', options: ['Maxwell Equation', 'Schrödinger Equation', 'Planck Relation', 'Newton Second Law'], answer: 1 },
+                    { question: 'Quantum entanglement states that particles remain connected even when:', options: ['At different temperatures', 'Separated by vast distances', 'In different states of matter', 'Without electric charge'], answer: 1 }
+                ],
+                '2': [
+                    { question: 'Which reaction replaces a hydrogen on an aromatic ring with an electrophile?', options: ['Nucleophilic Substitution', 'Elimination Reaction', 'Electrophilic Aromatic Substitution', 'Diels-Alder Cycloaddition'], answer: 2 },
+                    { question: 'What spectroscopic method is primary for determining carbon-hydrogen frameworks?', options: ['Mass Spectrometry', 'Infrared Spectroscopy', 'UV-Vis Spectroscopy', 'Nuclear Magnetic Resonance (NMR)'], answer: 3 }
+                ]
+            },
+            flashcards: {
+                '1': [
+                    { front: 'Wave-Particle Duality', back: 'The concept that matter and light exhibit behaviors of both waves and particles.' },
+                    { front: 'Uncertainty Principle', back: 'Δx × Δp ≥ ℏ/2. You cannot measure both position and momentum of a particle with absolute precision simultaneously.' },
+                    { front: 'Quantum Superposition', back: 'The ability of a quantum system to be in multiple states at the same time until it is measured.' }
+                ],
+                '2': [
+                    { front: 'Resonance', back: 'A way of describing delocalized electrons within certain molecules where the bonding cannot be expressed by one single Lewis structure.' },
+                    { front: 'Nucleophile', back: 'A chemical species that donates an electron pair to an electrophile to form a chemical bond.' }
+                ]
+            },
+            planner: [
+                { id: '1', date: '2026-07-15', title: 'Quantum Mechanics Review', time: '09:00 AM - 10:30 AM', desc: 'Chapter 4 & 5 review', done: true },
+                { id: '2', date: '2026-07-15', title: 'Organic Chemistry Quiz', time: '02:00 PM - 03:00 PM', desc: 'Focus on Synthesis', done: false },
+                { id: '3', date: '2026-07-15', title: 'Final Project Research', time: '07:00 PM - 09:00 PM', desc: 'Literature Review', done: false },
+                { id: '4', date: '2026-07-16', title: 'Macroeconomics Practice', time: '10:00 AM - 12:00 PM', desc: 'Supply and Demand curves', done: false }
+            ],
+            quizAttempts: [
+                { id: 'attempt_1', noteName: 'Quantum Physics.pdf', score: '3/3', percentage: 100, date: '1 hour ago' },
+                { id: 'attempt_2', noteName: 'Cellular Biology (Deleted)', score: '9/10', percentage: 90, date: 'Yesterday' }
+            ],
+            selectedNoteId: '1',
+            activeQuizIndex: 0,
+            activeQuizAnswers: {},
+            activeFlashcardIndex: 0,
+            activeFlashcardFlipped: false,
+            selectedPlannerDate: '2026-07-15',
+            studyGoalTarget: 39
+        };
+
+        // Initialize state from LocalStorage or use defaults
+        let state = JSON.parse(localStorage.getItem('study_assistant_state')) || { ...INITIAL_STATE };
+
+        // Helper to save state
+        function saveState() {
+            localStorage.setItem('study_assistant_state', JSON.stringify(state));
+        }
+
+        // Routing / Screen switching
+        function navigateTo(screenName) {
+            // Un-highlight old nav item
+            const navIds = ['dashboard', 'upload-notes', 'my-notes', 'ai-summary', 'ai-quiz', 'flashcards', 'study-planner', 'performance', 'settings'];
+            navIds.forEach(id => {
+                const btn = document.getElementById(`nav-${id}`);
+                if (btn) {
+                    btn.className = "w-full flex items-center gap-md px-md py-sm rounded-xl text-on-surface-variant dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-slate-800 transition-all";
+                }
+            });
+
+            // Highlight new active nav item
+            const activeBtn = document.getElementById(`nav-${screenName}`);
+            if (activeBtn) {
+                activeBtn.className = "w-full flex items-center gap-md px-md py-sm rounded-xl text-primary font-bold bg-primary-container/10 dark:bg-primary-container/20 border-r-4 border-primary transition-all active:translate-x-1";
+            }
+
+            // Close mobile menu if open
+            document.getElementById('mobile-nav').classList.add('hidden');
+
+            // Render subscreen
+            renderScreen(screenName);
+        }
+
+        function renderScreen(screenName) {
+            const container = document.getElementById('subscreen-container');
+            if (!container) return;
+
+            let html = '';
+
+            switch(screenName) {
+                case 'dashboard':
+                    html = renderDashboard();
+                    break;
+                case 'upload-notes':
+                    html = renderUploadNotes();
+                    break;
+                case 'my-notes':
+                    html = renderMyNotes();
+                    break;
+                case 'ai-summary':
+                    html = renderAISummary();
+                    break;
+                case 'ai-quiz':
+                    html = renderAIQuiz();
+                    break;
+                case 'flashcards':
+                    html = renderFlashcards();
+                    break;
+                case 'study-planner':
+                    html = renderStudyPlanner();
+                    break;
+                case 'performance':
+                    html = renderPerformance();
+                    break;
+                case 'settings':
+                    html = renderSettings();
+                    break;
+                default:
+                    html = renderDashboard();
+            }
+
+            container.innerHTML = html;
+
+            // Trigger post-render logic if any
+            if (screenName === 'study-planner') {
+                updatePlannerSessions();
+            }
+        }
+
+        // APP LOADING & AUTH VALIDATION
+        window.addEventListener('DOMContentLoaded', () => {
+            // Apply theme
+            if (state.theme === 'dark') {
+                document.documentElement.classList.add('dark');
+                document.getElementById('dark-mode-icon').innerText = 'light_mode';
+            } else {
+                document.documentElement.classList.remove('dark');
+                document.getElementById('dark-mode-icon').innerText = 'dark_mode';
+            }
+
+            checkAuthentication();
+        });
+
+        function checkAuthentication() {
+            const loggedInUser = localStorage.getItem('study_assistant_logged_in_user');
+            if (loggedInUser) {
+                state.currentUser = JSON.parse(loggedInUser);
+                showAppLayout();
+                navigateTo('dashboard');
+            } else {
+                showAuthLayout('login');
+            }
+        }
+
+        function showAppLayout() {
+            document.getElementById('auth-layout').classList.add('hidden');
+            document.getElementById('app-layout').classList.remove('hidden');
+
+            // Update user details in sidebar
+            document.getElementById('user-name-display').innerText = state.currentUser.fullName || 'Alex Rivers';
+            document.getElementById('user-role-display').innerText = state.currentUser.role || 'AI Scholar';
+            
+            // Avatar fallback
+            if(state.currentUser.avatar) {
+                document.getElementById('user-avatar').src = state.currentUser.avatar;
+                document.getElementById('user-avatar-mobile').src = state.currentUser.avatar;
+            }
+
+            // Show admin badge if applicable
+            const badge = document.getElementById('admin-badge');
+            if (state.currentUser.isAdmin) {
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        function showAuthLayout(screen) {
+            document.getElementById('app-layout').classList.add('hidden');
+            document.getElementById('auth-layout').classList.remove('hidden');
+
+            const container = document.getElementById('auth-screen-container');
+            if (screen === 'register') {
+                container.innerHTML = renderRegisterForm();
+            } else {
+                container.innerHTML = renderLoginForm();
+            }
+        }
+
+        // RENDER: REGISTER FORM
+        function renderRegisterForm() {
+            return `
+            <div class="glass-card rounded-xl p-lg md:p-xl relative overflow-hidden">
+                <div class="flex flex-col items-center mb-xl">
+                    <div class="w-24 h-24 rounded-full overflow-hidden mb-md border-4 border-white dark:border-slate-800 shadow-sm">
+                        <img alt="AI Student Illustration" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6ZhTlhlIp-W2g8Jrsi4Smz5jjFDXz_Y6351rxdWuKWl3Zoso58oveSIAuybW5jArNFQ0vLNiPAz60-bbpN-Qvj8r4wMJoDoatAO-VMX8G9Dw_WMkL1eMRnyLR_VFSOpjljiUiaBmpxBNuq09fuysf501edAY1RW2FOir6JqHcZb--yOlk5S9Cl-ZWU3IU3UA296Mxa9i5mbXKup1KBH0jt1ce037kkN0JjP6z8NKIvFgIff9Cc5wsPmvSSg0ztfNoOfvYiWXaRH4"/>
+                    </div>
+                    <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-center text-on-surface dark:text-slate-100">Join our Learning Community</h2>
+                    <p class="text-on-surface-variant dark:text-slate-400 text-center mt-xs font-body-md">Empower your academic journey with AI.</p>
+                </div>
+                <form class="space-y-lg" id="registrationForm" onsubmit="handleRegisterSubmit(event)">
+                    <div class="space-y-xs">
+                        <label class="font-label-md text-on-surface-variant dark:text-slate-300 px-1" for="fullName">Full Name</label>
+                        <div class="relative flex items-center bg-white/50 dark:bg-slate-800 border border-outline-variant dark:border-slate-700 rounded-lg px-md py-sm transition-all input-focus">
+                            <span class="material-symbols-outlined text-outline mr-sm" data-icon="person">person</span>
+                            <input class="bg-transparent border-none focus:ring-0 w-full text-body-md dark:text-slate-100 placeholder-slate-400" id="fullName" placeholder="Jane Doe" required="" type="text"/>
+                        </div>
+                    </div>
+                    <div class="space-y-xs">
+                        <label class="font-label-md text-on-surface-variant dark:text-slate-300 px-1" for="email">Email Address</label>
+                        <div class="relative flex items-center bg-white/50 dark:bg-slate-800 border border-outline-variant dark:border-slate-700 rounded-lg px-md py-sm transition-all input-focus">
+                            <span class="material-symbols-outlined text-outline mr-sm" data-icon="mail">mail</span>
+                            <input class="bg-transparent border-none focus:ring-0 w-full text-body-md dark:text-slate-100 placeholder-slate-400" id="email" oninput="validateEmail(this)" placeholder="jane@university.edu" required="" type="email"/>
+                            <span class="material-symbols-outlined opacity-0 transition-opacity" data-icon="check_circle" id="emailValidation">check_circle</span>
+                        </div>
+                        <p class="text-error dark:text-rose-400 font-label-sm hidden" id="emailError">Please enter a valid academic email.</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+                        <div class="space-y-xs">
+                            <label class="font-label-md text-on-surface-variant dark:text-slate-300 px-1" for="password">Password</label>
+                            <div class="relative flex items-center bg-white/50 dark:bg-slate-800 border border-outline-variant dark:border-slate-700 rounded-lg px-md py-sm transition-all input-focus">
+                                <span class="material-symbols-outlined text-outline mr-sm" data-icon="lock">lock</span>
+                                <input class="bg-transparent border-none focus:ring-0 w-full text-body-md dark:text-slate-100 placeholder-slate-400" id="password" oninput="checkStrength(this.value)" placeholder="••••••••" required="" type="password"/>
+                            </div>
+                            <div class="h-1.5 w-full bg-surface-container dark:bg-slate-700 rounded-full mt-xs overflow-hidden">
+                                <div class="h-full w-0 password-strength-bar" id="strengthBar"></div>
+                            </div>
+                            <span class="text-xs font-label-sm text-outline dark:text-slate-400" id="strengthText">Enter a strong password</span>
+                        </div>
+                        <div class="space-y-xs">
+                            <label class="font-label-md text-on-surface-variant dark:text-slate-300 px-1" for="confirmPassword">Confirm Password</label>
+                            <div class="relative flex items-center bg-white/50 dark:bg-slate-800 border border-outline-variant dark:border-slate-700 rounded-lg px-md py-sm transition-all input-focus">
+                                <span class="material-symbols-outlined text-outline mr-sm" data-icon="lock">lock</span>
+                                <input class="bg-transparent border-none focus:ring-0 w-full text-body-md dark:text-slate-100 placeholder-slate-400" id="confirmPassword" placeholder="••••••••" required="" type="password"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pt-sm">
+                        <button class="flex items-center gap-xs text-secondary dark:text-purple-400 font-label-md hover:underline" onclick="toggleAdmin()" type="button">
+                            <span class="material-symbols-outlined transition-transform duration-200" data-icon="expand_more" id="adminChevron">expand_more</span>
+                            Admin Registration
+                        </button>
+                        <div class="hidden mt-md space-y-xs transition-all duration-300" id="adminPanel">
+                            <label class="font-label-md text-on-surface-variant dark:text-slate-300 px-1" for="adminKey">Secret Admin Key</label>
+                            <div class="relative flex items-center bg-secondary/5 border border-secondary/20 dark:border-purple-800/30 rounded-lg px-md py-sm transition-all input-focus">
+                                <span class="material-symbols-outlined text-secondary dark:text-purple-400 mr-sm" data-icon="key">key</span>
+                                <input class="bg-transparent border-none focus:ring-0 w-full text-body-md dark:text-slate-100 placeholder-slate-400" id="adminKey" placeholder="Enter key for elevated access" type="password"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-md pt-md">
+                        <button class="primary-gradient text-white font-headline-md py-md rounded-xl shadow-lg transition-all transform active:scale-95 shimmer-btn" type="submit">
+                            Create Account
+                        </button>
+                        <button type="button" onclick="showAuthLayout('login')" class="text-center py-md border border-primary text-primary dark:border-blue-400 dark:text-blue-400 font-label-md rounded-xl hover:bg-primary/5 transition-colors">
+                            Back to Login
+                        </button>
+                    </div>
+                </form>
+                <p class="text-center mt-xl font-body-md text-on-surface-variant dark:text-slate-400">
+                    Already have an account? <a class="text-primary dark:text-blue-400 font-bold hover:underline" href="#" onclick="showAuthLayout('login')">Login</a>
+                </p>
+            </div>
+            `;
+        }
+
+        // RENDER: LOGIN FORM
+        function renderLoginForm() {
+            return `
+            <div class="glass-card rounded-xl p-lg md:p-xl relative overflow-hidden">
+                <div class="flex flex-col items-center mb-xl">
+                    <span class="material-symbols-outlined text-primary text-[64px] mb-md" data-icon="school">school</span>
+                    <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-center text-on-surface dark:text-slate-100">Welcome Back</h2>
+                    <p class="text-on-surface-variant dark:text-slate-400 text-center mt-xs font-body-md">Sign in to Luminous Academia.</p>
+                </div>
+                <form class="space-y-lg" id="loginForm" onsubmit="handleLoginSubmit(event)">
+                    <div class="space-y-xs">
+                        <label class="font-label-md text-on-surface-variant dark:text-slate-300 px-1" for="loginEmail">Email Address</label>
+                        <div class="relative flex items-center bg-white/50 dark:bg-slate-800 border border-outline-variant dark:border-slate-700 rounded-lg px-md py-sm transition-all input-focus">
+                            <span class="material-symbols-outlined text-outline mr-sm" data-icon="mail">mail</span>
+                            <input class="bg-transparent border-none focus:ring-0 w-full text-body-md dark:text-slate-100 placeholder-slate-400" id="loginEmail" placeholder="jane@university.edu" required="" type="email"/>
+                        </div>
+                    </div>
+                    <div class="space-y-xs">
+                        <label class="font-label-md text-on-surface-variant dark:text-slate-300 px-1" for="loginPassword">Password</label>
+                        <div class="relative flex items-center bg-white/50 dark:bg-slate-800 border border-outline-variant dark:border-slate-700 rounded-lg px-md py-sm transition-all input-focus">
+                            <span class="material-symbols-outlined text-outline mr-sm" data-icon="lock">lock</span>
+                            <input class="bg-transparent border-none focus:ring-0 w-full text-body-md dark:text-slate-100 placeholder-slate-400" id="loginPassword" placeholder="••••••••" required="" type="password"/>
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-md pt-lg">
+                        <button class="primary-gradient text-white font-headline-md py-md rounded-xl shadow-lg transition-all transform active:scale-95 shimmer-btn" type="submit">
+                            Sign In
+                        </button>
+                        <button type="button" onclick="showAuthLayout('register')" class="text-center py-md border border-primary text-primary dark:border-blue-400 dark:text-blue-400 font-label-md rounded-xl hover:bg-primary/5 transition-colors">
+                            Create New Account
+                        </button>
+                    </div>
+                </form>
+            </div>
+            `;
+        }
+
+        // RENDER: DASHBOARD
+        function renderDashboard() {
+            // Build recent notes HTML
+            let notesHtml = '';
+            const recentNotes = state.notes.slice(0, 4);
+            
+            recentNotes.forEach(note => {
+                notesHtml += `
+                <div class="glass-card p-md rounded-[16px] group hover:border-primary/40 dark:hover:border-blue-500/40 transition-colors">
+                    <div class="flex items-center gap-md mb-md">
+                        <div class="w-12 h-12 rounded-lg bg-red-50 dark:bg-red-950/30 text-red-500 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-2xl">picture_as_pdf</span>
+                        </div>
+                        <div class="overflow-hidden">
+                            <h4 class="font-bold truncate text-on-surface dark:text-slate-200" title="${note.name}">${note.name}</h4>
+                            <p class="text-xs text-on-surface-variant dark:text-slate-400">Uploaded: ${note.time}</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-sm">
+                        <button onclick="handleViewNote('${note.id}')" class="flex-1 py-xs rounded-lg border border-outline-variant dark:border-slate-700 text-on-surface-variant dark:text-slate-300 font-bold text-xs hover:bg-surface-container-high dark:hover:bg-slate-800 transition-colors">View</button>
+                        <button onclick="handleDeleteNote('${note.id}')" class="px-xs py-xs rounded-lg border border-error-container text-error dark:text-rose-400 font-bold text-xs hover:bg-error-container/20 transition-colors">
+                            <span class="material-symbols-outlined text-sm">delete</span>
+                        </button>
+                    </div>
+                </div>
+                `;
+            });
+
+            if (recentNotes.length === 0) {
+                notesHtml = `
+                <div class="col-span-full py-xl text-center text-on-surface-variant dark:text-slate-400">
+                    No notes uploaded yet. Click "Upload PDF" to get started!
+                </div>
+                `;
+            }
+
+            // Build study planner items
+            let timelineHtml = '';
+            const todaySessions = state.planner.filter(s => s.date === '2026-07-15');
+            
+            todaySessions.forEach((s, idx) => {
+                const borderColors = ['border-l-primary', 'border-l-secondary', 'border-l-warning-orange'];
+                const ringColors = ['ring-primary/20 bg-primary', 'ring-secondary/20 bg-secondary', 'ring-warning-orange/20 bg-warning-orange'];
+                
+                const borderColor = borderColors[idx % borderColors.length];
+                const ringColor = ringColors[idx % ringColors.length];
+
+                timelineHtml += `
+                <div class="flex gap-md">
+                    <div class="flex flex-col items-center shrink-0">
+                        <div class="w-3 h-3 rounded-full ring-4 ${ringColor}"></div>
+                        ${idx < todaySessions.length - 1 ? '<div class="w-0.5 h-full bg-outline-variant/30 dark:bg-slate-800 mt-xs"></div>' : ''}
+                    </div>
+                    <div class="glass-card flex-1 p-md rounded-[16px] border-l-4 ${borderColor} flex justify-between items-center">
+                        <div>
+                            <p class="font-bold text-on-surface dark:text-slate-200">${s.title}</p>
+                            <p class="text-xs text-on-surface-variant dark:text-slate-400">${s.time} • ${s.desc}</p>
+                        </div>
+                        ${s.done ? 
+                            `<span class="material-symbols-outlined text-success-green" style="font-variation-settings: 'FILL' 1;">check_circle</span>` :
+                            `<button onclick="toggleSessionDone('${s.id}')" class="text-primary dark:text-blue-400 font-bold text-xs px-md py-xs rounded-full bg-primary/10 dark:bg-blue-500/20 hover:bg-primary/20">Start</button>`
+                        }
+                    </div>
+                </div>
+                `;
+            });
+
+            if (todaySessions.length === 0) {
+                timelineHtml = `<p class="text-on-surface-variant dark:text-slate-400">No study sessions scheduled for today.</p>`;
+            }
+
+            return `
+            <div class="space-y-xl">
+                <!-- 1. Hero Card -->
+                <section class="glass-card rounded-[16px] p-xl relative overflow-hidden group">
+                    <div class="absolute -top-24 -right-24 w-64 h-64 bg-primary/20 blur-[100px] rounded-full group-hover:scale-125 transition-transform duration-700"></div>
+                    <div class="absolute -bottom-24 -left-24 w-64 h-64 bg-secondary/20 blur-[100px] rounded-full group-hover:scale-125 transition-transform duration-700"></div>
+                    <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-lg">
+                        <div class="space-y-sm max-w-2xl">
+                            <h2 class="font-headline-lg text-headline-lg text-on-surface dark:text-slate-100">Welcome back, <span class="text-primary dark:text-blue-400" id="hero-user-name">${state.currentUser.fullName}</span>!</h2>
+                            <p class="text-on-surface-variant dark:text-slate-300 italic font-body-md">"The beautiful thing about learning is that no one can take it away from you." — B.B. King</p>
+                            <div class="pt-md space-y-xs">
+                                <div class="flex justify-between items-end">
+                                    <span class="font-label-sm text-label-sm uppercase tracking-wider text-primary dark:text-blue-400">Daily Study Goal</span>
+                                    <span class="font-bold text-primary dark:text-blue-400">${state.studyGoalTarget}%</span>
+                                </div>
+                                <div class="w-full h-3 bg-surface-container-highest dark:bg-slate-700 rounded-full overflow-hidden">
+                                    <div class="h-full primary-gradient rounded-full" style="width: ${state.studyGoalTarget}%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <button onclick="navigateTo('study-planner')" class="primary-gradient text-white px-xl py-md rounded-xl font-bold flex items-center gap-sm hover:scale-105 active:scale-95 transition-all shadow-lg shimmer-btn whitespace-nowrap">
+                                Continue Studying
+                                <span class="material-symbols-outlined">play_arrow</span>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. Statistics Grid -->
+                <section class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-md">
+                    <div class="glass-card p-md rounded-[16px] border-l-4 border-primary hover:-translate-y-1 transition-transform">
+                        <p class="text-xs font-bold text-on-surface-variant dark:text-slate-400 uppercase tracking-tighter">Total Notes</p>
+                        <p class="text-3xl font-extrabold text-on-surface dark:text-slate-100 mt-base">${state.notes.length}</p>
+                    </div>
+                    <div class="glass-card p-md rounded-[16px] border-l-4 border-secondary hover:-translate-y-1 transition-transform">
+                        <p class="text-xs font-bold text-on-surface-variant dark:text-slate-400 uppercase tracking-tighter">AI Summaries</p>
+                        <p class="text-3xl font-extrabold text-on-surface dark:text-slate-100 mt-base">${Object.keys(state.summaries).length}</p>
+                    </div>
+                    <div class="glass-card p-md rounded-[16px] border-l-4 border-success-green hover:-translate-y-1 transition-transform">
+                        <p class="text-xs font-bold text-on-surface-variant dark:text-slate-400 uppercase tracking-tighter">Quizzes</p>
+                        <p class="text-3xl font-extrabold text-on-surface dark:text-slate-100 mt-base">${Object.keys(state.quizzes).length}</p>
+                    </div>
+                    <div class="glass-card p-md rounded-[16px] border-l-4 border-warning-orange hover:-translate-y-1 transition-transform">
+                        <p class="text-xs font-bold text-on-surface-variant dark:text-slate-400 uppercase tracking-tighter">Flashcards</p>
+                        <p class="text-3xl font-extrabold text-on-surface dark:text-slate-100 mt-base">
+                            ${Object.values(state.flashcards).reduce((acc, curr) => acc + curr.length, 0)}
+                        </p>
+                    </div>
+                    <div class="glass-card p-md rounded-[16px] border-l-4 border-primary-container hover:-translate-y-1 transition-transform">
+                        <p class="text-xs font-bold text-on-surface-variant dark:text-slate-400 uppercase tracking-tighter">Study Hours</p>
+                        <p class="text-3xl font-extrabold text-on-surface dark:text-slate-100 mt-base">84.5</p>
+                    </div>
+                    <div class="glass-card p-md rounded-[16px] border-l-4 border-error-red hover:-translate-y-1 transition-transform">
+                        <p class="text-xs font-bold text-on-surface-variant dark:text-slate-400 uppercase tracking-tighter">Upcoming</p>
+                        <p class="text-3xl font-extrabold text-on-surface dark:text-slate-100 mt-base">
+                            ${state.planner.filter(s => !s.done).length}
+                        </p>
+                    </div>
+                </section>
+
+                <!-- 3. Quick Actions -->
+                <section>
+                    <h3 class="font-headline-md text-headline-md text-on-surface dark:text-slate-200 mb-lg">Quick Actions</h3>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-md">
+                        <button onclick="navigateTo('upload-notes')" class="flex flex-col items-center justify-center p-lg glass-card rounded-[16px] gap-sm hover:bg-primary/5 transition-all group">
+                            <div class="w-12 h-12 rounded-xl bg-primary/10 text-primary dark:text-blue-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                                <span class="material-symbols-outlined text-3xl">upload_file</span>
+                            </div>
+                            <span class="font-label-md text-label-md dark:text-slate-300">Upload PDF</span>
+                        </button>
+                        <button onclick="navigateTo('ai-summary')" class="flex flex-col items-center justify-center p-lg glass-card rounded-[16px] gap-sm hover:bg-secondary/5 transition-all group">
+                            <div class="w-12 h-12 rounded-xl bg-secondary/10 text-secondary dark:text-purple-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                                <span class="material-symbols-outlined text-3xl">auto_awesome</span>
+                            </div>
+                            <span class="font-label-md text-label-md dark:text-slate-300">Generate Summary</span>
+                        </button>
+                        <button onclick="navigateTo('ai-quiz')" class="flex flex-col items-center justify-center p-lg glass-card rounded-[16px] gap-sm hover:bg-success-green/5 transition-all group">
+                            <div class="w-12 h-12 rounded-xl bg-success-green/10 text-success-green flex items-center justify-center group-hover:scale-110 transition-transform">
+                                <span class="material-symbols-outlined text-3xl">extension</span>
+                            </div>
+                            <span class="font-label-md text-label-md dark:text-slate-300">Start Quiz</span>
+                        </button>
+                        <button onclick="navigateTo('flashcards')" class="flex flex-col items-center justify-center p-lg glass-card rounded-[16px] gap-sm hover:bg-warning-orange/5 transition-all group">
+                            <div class="w-12 h-12 rounded-xl bg-warning-orange/10 text-warning-orange flex items-center justify-center group-hover:scale-110 transition-transform">
+                                <span class="material-symbols-outlined text-3xl">style</span>
+                            </div>
+                            <span class="font-label-md text-label-md dark:text-slate-300">Flashcards</span>
+                        </button>
+                        <button onclick="navigateTo('study-planner')" class="flex flex-col items-center justify-center p-lg glass-card rounded-[16px] gap-sm hover:bg-primary-container/5 transition-all group col-span-2 sm:col-span-1">
+                            <div class="w-12 h-12 rounded-xl bg-primary-container/10 text-primary-container flex items-center justify-center group-hover:scale-110 transition-transform">
+                                <span class="material-symbols-outlined text-3xl">calendar_month</span>
+                            </div>
+                            <span class="font-label-md text-label-md dark:text-slate-300">Study Planner</span>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- 4. Recent Notes -->
+                <section>
+                    <div class="flex justify-between items-center mb-lg">
+                        <h3 class="font-headline-md text-headline-md text-on-surface dark:text-slate-200">Recent Notes</h3>
+                        <button onclick="navigateTo('my-notes')" class="text-primary dark:text-blue-400 font-bold hover:underline flex items-center gap-xs">
+                            View all
+                            <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-md" id="recent-notes-container">
+                        ${notesHtml}
+                    </div>
+                </section>
+
+                <!-- 5. Study Layout (Two Columns) -->
+                <section class="grid lg:grid-cols-3 gap-xl">
+                    <!-- Left: Today's Study Plan -->
+                    <div class="lg:col-span-2 space-y-lg">
+                        <h3 class="font-headline-md text-headline-md text-on-surface dark:text-slate-200">Today's Study Plan</h3>
+                        <div class="space-y-md" id="timeline-container">
+                            ${timelineHtml}
+                        </div>
+                    </div>
+
+                    <!-- Right: Performance Overview -->
+                    <div class="space-y-lg">
+                        <h3 class="font-headline-md text-headline-md text-on-surface dark:text-slate-200">Performance</h3>
+                        <div class="glass-card p-xl rounded-[16px] space-y-xl">
+                            <!-- Weekly Study Hours Chart -->
+                            <div>
+                                <div class="flex justify-between items-center mb-md">
+                                    <p class="font-bold text-on-surface dark:text-slate-200">Weekly Study Hours</p>
+                                    <span class="text-xs text-success-green">+12% vs last week</span>
+                                </div>
+                                <div class="flex items-end justify-between h-32 gap-xs px-sm">
+                                    <div class="w-full bg-primary/10 rounded-t-lg transition-all hover:bg-primary" style="height: 40%" title="Mon: 3h"></div>
+                                    <div class="w-full bg-primary/10 rounded-t-lg transition-all hover:bg-primary" style="height: 65%" title="Tue: 5h"></div>
+                                    <div class="w-full bg-primary/10 rounded-t-lg transition-all hover:bg-primary" style="height: 50%" title="Wed: 4h"></div>
+                                    <div class="w-full bg-primary/10 rounded-t-lg transition-all hover:bg-primary" style="height: 85%" title="Thu: 6.5h"></div>
+                                    <div class="w-full bg-primary rounded-t-lg transition-all" style="height: 95%" title="Fri: 8h"></div>
+                                    <div class="w-full bg-primary/10 rounded-t-lg transition-all hover:bg-primary" style="height: 60%" title="Sat: 4.5h"></div>
+                                    <div class="w-full bg-primary/10 rounded-t-lg transition-all hover:bg-primary" style="height: 30%" title="Sun: 2h"></div>
+                                </div>
+                                <div class="flex justify-between mt-xs text-[10px] text-on-surface-variant dark:text-slate-400 px-sm uppercase font-bold">
+                                    <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+                                </div>
+                            </div>
+
+                            <!-- Avg. Quiz Scores -->
+                            <div class="pt-xl border-t border-outline-variant/20 dark:border-slate-800">
+                                <p class="font-bold text-on-surface dark:text-slate-200 mb-md">Avg. Quiz Scores</p>
+                                <div class="space-y-md">
+                                    <div class="space-y-xs">
+                                        <div class="flex justify-between text-xs">
+                                            <span class="text-on-surface-variant dark:text-slate-400">Quantum Physics</span>
+                                            <span class="font-bold">100%</span>
+                                        </div>
+                                        <div class="w-full h-2 bg-surface-container-highest dark:bg-slate-700 rounded-full overflow-hidden">
+                                            <div class="h-full bg-primary rounded-full" style="width: 100%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="space-y-xs">
+                                        <div class="flex justify-between text-xs">
+                                            <span class="text-on-surface-variant dark:text-slate-400">Organic Chemistry</span>
+                                            <span class="font-bold">85%</span>
+                                        </div>
+                                        <div class="w-full h-2 bg-surface-container-highest dark:bg-slate-700 rounded-full overflow-hidden">
+                                            <div class="h-full bg-secondary rounded-full" style="width: 85%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 6. Bottom Grid (Activity & AI Suggestions) -->
+                <section class="grid lg:grid-cols-2 gap-xl pb-xl">
+                    <!-- Activity Timeline -->
+                    <div class="space-y-lg">
+                        <h3 class="font-headline-md text-headline-md text-on-surface dark:text-slate-200">Recent Activity</h3>
+                        <div class="glass-card rounded-[16px] overflow-hidden">
+                            <div class="divide-y divide-outline-variant/20 dark:divide-slate-800">
+                                <div class="p-md flex items-center gap-md">
+                                    <div class="w-10 h-10 rounded-full bg-primary/10 text-primary dark:text-blue-400 flex items-center justify-center">
+                                        <span class="material-symbols-outlined">psychology</span>
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="text-sm font-bold">AI Summary generated</p>
+                                        <p class="text-xs text-on-surface-variant dark:text-slate-400">Quantum Physics.pdf • 15 mins ago</p>
+                                    </div>
+                                </div>
+                                <div class="p-md flex items-center gap-md">
+                                    <div class="w-10 h-10 rounded-full bg-success-green/10 text-success-green flex items-center justify-center">
+                                        <span class="material-symbols-outlined">quiz</span>
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="text-sm font-bold">Completed Quiz: Cellular Biology</p>
+                                        <p class="text-xs text-on-surface-variant dark:text-slate-400">Score: 9/10 • 1 hour ago</p>
+                                    </div>
+                                </div>
+                                <div class="p-md flex items-center gap-md">
+                                    <div class="w-10 h-10 rounded-full bg-secondary/10 text-secondary dark:text-purple-400 flex items-center justify-center">
+                                        <span class="material-symbols-outlined">file_upload</span>
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="text-sm font-bold">New Note Uploaded</p>
+                                        <p class="text-xs text-on-surface-variant dark:text-slate-400">Microeconomics.pdf • 2 hours ago</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- AI Suggestions Card -->
+                    <div class="space-y-lg">
+                        <h3 class="font-headline-md text-headline-md text-on-surface dark:text-slate-200">Latest AI Suggestions</h3>
+                        <div class="glass-card rounded-[16px] p-xl relative overflow-hidden group border-2 border-primary/20 dark:border-blue-500/20">
+                            <div class="flex items-center gap-md mb-md">
+                                <span class="material-symbols-outlined text-primary dark:text-blue-400 text-3xl animate-pulse">auto_awesome</span>
+                                <h4 class="font-bold text-primary dark:text-blue-400">Smart Study Path</h4>
+                            </div>
+                            <p class="text-on-surface-variant dark:text-slate-300 font-body-md mb-lg">Based on your recent quiz scores in Chemistry, I suggest focusing on <span class="font-bold text-on-surface dark:text-slate-200">Molecular Bonding</span>. You have 3 unread pages in your notes that cover this topic.</p>
+                            <div class="flex gap-md">
+                                <button onclick="navigateTo('ai-summary'); handleSelectNote('2')" class="primary-gradient text-white px-lg py-sm rounded-xl font-bold text-xs hover:scale-105 transition-all shadow">Review Now</button>
+                                <button onclick="this.parentElement.parentElement.remove()" class="px-lg py-sm rounded-xl border border-outline-variant dark:border-slate-700 font-bold text-xs hover:bg-surface-container-high dark:hover:bg-slate-800 text-on-surface dark:text-slate-300 transition-all">Dismiss</button>
+                            </div>
+                            <!-- Decor element -->
+                            <div class="absolute -right-10 -bottom-10 opacity-5 group-hover:opacity-10 transition-opacity">
+                                <span class="material-symbols-outlined text-[120px] text-on-surface dark:text-white">psychology</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            `;
+        }
+
+        // RENDER: UPLOAD NOTES
+        function renderUploadNotes() {
+            return `
+            <div class="space-y-lg">
+                <h2 class="font-headline-lg text-on-surface dark:text-slate-100">Upload Notes</h2>
+                <p class="text-on-surface-variant dark:text-slate-400">Upload your study material in PDF format. Our AI will analyze it to generate summaries, interactive flashcards, and quizzes.</p>
+                
+                <div class="glass-card rounded-[16px] p-xl flex flex-col items-center justify-center border-2 border-dashed border-primary/30 dark:border-blue-500/30 py-16 hover:border-primary transition-colors cursor-pointer relative"
+                     id="dropzone"
+                     onclick="triggerFileInput()"
+                     ondragover="handleDragOver(event)"
+                     ondragleave="handleDragLeave(event)"
+                     ondrop="handleDrop(event)">
+                    
+                    <input type="file" id="fileInput" class="hidden" accept=".pdf" onchange="handleFileSelect(event)"/>
+                    
+                    <div class="w-16 h-16 rounded-full bg-primary/10 text-primary dark:text-blue-400 flex items-center justify-center mb-md">
+                        <span class="material-symbols-outlined text-4xl">cloud_upload</span>
+                    </div>
+                    
+                    <h3 class="font-headline-md text-on-surface dark:text-slate-200 mb-xs">Drag and Drop PDF here</h3>
+                    <p class="text-on-surface-variant dark:text-slate-400 text-sm">or click to browse from files (Max size: 25MB)</p>
+                </div>
+
+                <!-- Simulation progress overlay -->
+                <div id="upload-progress-container" class="hidden glass-card rounded-[16px] p-xl space-y-md">
+                    <div class="flex justify-between items-center text-sm font-bold text-on-surface dark:text-slate-200">
+                        <span id="uploading-file-name">Analyzing document...</span>
+                        <span id="upload-pct">0%</span>
+                    </div>
+                    <div class="w-full h-3 bg-surface-container-highest dark:bg-slate-700 rounded-full overflow-hidden">
+                        <div id="upload-pct-bar" class="h-full primary-gradient rounded-full" style="width: 0%"></div>
+                    </div>
+                    <p class="text-xs text-on-surface-variant dark:text-slate-400 italic">Luminous AI is reading, summarizing, and structuring study materials...</p>
+                </div>
+            </div>
+            `;
+        }
+
+        // RENDER: MY NOTES
+        function renderMyNotes() {
+            let noteCards = '';
+            state.notes.forEach(note => {
+                const hasSummary = state.summaries[note.id] ? 'Available' : 'Generate';
+                const hasQuiz = state.quizzes[note.id] ? 'Available' : 'Generate';
+
+                noteCards += `
+                <div class="glass-card p-lg rounded-[16px] hover:-translate-y-1 transition-all flex flex-col justify-between h-48 border border-outline-variant/20 dark:border-slate-800">
+                    <div>
+                        <div class="flex justify-between items-start mb-sm">
+                            <span class="material-symbols-outlined text-red-500 text-3xl">picture_as_pdf</span>
+                            <button onclick="handleDeleteNote('${note.id}')" class="text-on-surface-variant hover:text-error transition-colors p-1">
+                                <span class="material-symbols-outlined text-sm">delete</span>
+                            </button>
+                        </div>
+                        <h4 class="font-bold truncate text-on-surface dark:text-slate-200 mb-base" title="${note.name}">${note.name}</h4>
+                        <p class="text-xs text-on-surface-variant dark:text-slate-400">Added: ${note.time} • ${note.size}</p>
+                    </div>
+                    
+                    <div class="grid grid-cols-3 gap-xs pt-sm border-t border-outline-variant/10 dark:border-slate-850">
+                        <button onclick="handleNoteAction('${note.id}', 'summary')" class="py-1 rounded bg-primary/5 hover:bg-primary/10 dark:bg-blue-500/10 dark:hover:bg-blue-500/20 text-[11px] font-bold text-primary dark:text-blue-400 transition-colors text-center">Summary</button>
+                        <button onclick="handleNoteAction('${note.id}', 'quiz')" class="py-1 rounded bg-secondary/5 hover:bg-secondary/10 dark:bg-purple-500/10 dark:hover:bg-purple-500/20 text-[11px] font-bold text-secondary dark:text-purple-400 transition-colors text-center">Quiz</button>
+                        <button onclick="handleNoteAction('${note.id}', 'flashcards')" class="py-1 rounded bg-warning-orange/5 hover:bg-warning-orange/10 dark:bg-orange-500/10 dark:hover:bg-orange-500/20 text-[11px] font-bold text-warning-orange dark:text-orange-400 transition-colors text-center">Flashcards</button>
+                    </div>
+                </div>
+                `;
+            });
+
+            return `
+            <div class="space-y-lg">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-md">
+                    <div>
+                        <h2 class="font-headline-lg text-on-surface dark:text-slate-100">My Study Library</h2>
+                        <p class="text-on-surface-variant dark:text-slate-400">Manage all your imported notes and invoke AI learning routines.</p>
+                    </div>
+                    <button onclick="navigateTo('upload-notes')" class="primary-gradient text-white px-lg py-sm rounded-xl font-bold flex items-center gap-xs hover:scale-105 active:scale-95 transition-transform shadow-lg">
+                        <span class="material-symbols-outlined">add</span>
+                        Upload Note
+                    </button>
+                </div>
+
+                <!-- Notes Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-md">
+                    ${noteCards}
+                </div>
+            </div>
+            `;
+        }
+
+        // RENDER: AI SUMMARY
+        function renderAISummary() {
+            // Dropdown selection
+            let options = '';
+            state.notes.forEach(note => {
+                const selected = note.id === state.selectedNoteId ? 'selected' : '';
+                options += `<option value="${note.id}" ${selected}>${note.name}</option>`;
+            });
+
+            const summary = state.summaries[state.selectedNoteId];
+            let summaryContentHtml = '';
+
+            if (summary) {
+                let bullets = '';
+                summary.takeaways.forEach(point => {
+                    bullets += `
+                    <li class="flex items-start gap-sm text-on-surface-variant dark:text-slate-350">
+                        <span class="material-symbols-outlined text-primary dark:text-blue-400 mt-0.5" style="font-variation-settings: 'FILL' 1;">stars</span>
+                        <span>${point}</span>
+                    </li>
+                    `;
+                });
+
+                summaryContentHtml = `
+                <div class="glass-card rounded-[16px] p-xl space-y-lg border border-outline-variant/20 dark:border-slate-800">
+                    <div class="flex items-center gap-sm border-b border-outline-variant/10 dark:border-slate-850 pb-md">
+                        <span class="material-symbols-outlined text-primary dark:text-blue-400 text-3xl">auto_awesome</span>
+                        <h3 class="font-headline-md text-on-surface dark:text-slate-100">${summary.title}</h3>
+                    </div>
+                    
+                    <div class="space-y-sm">
+                        <h4 class="font-bold text-on-surface dark:text-slate-200">Key Takeaways</h4>
+                        <ul class="space-y-md">
+                            ${bullets}
+                        </ul>
+                    </div>
+
+                    <div class="space-y-sm pt-md border-t border-outline-variant/10 dark:border-slate-850">
+                        <h4 class="font-bold text-on-surface dark:text-slate-200">Abstract Summary</h4>
+                        <p class="text-on-surface-variant dark:text-slate-300 leading-relaxed font-body-md">${summary.summaryText}</p>
+                    </div>
+                    
+                    <div class="flex gap-md pt-lg">
+                        <button onclick="navigateTo('ai-quiz')" class="primary-gradient text-white px-lg py-sm rounded-xl font-bold hover:scale-105 active:scale-95 transition-transform flex items-center gap-xs">
+                            <span class="material-symbols-outlined">quiz</span>
+                            Take AI Quiz
+                        </button>
+                        <button onclick="navigateTo('flashcards')" class="px-lg py-sm rounded-xl border border-outline-variant dark:border-slate-700 text-on-surface dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 font-bold transition-all">
+                            Review Flashcards
+                        </button>
+                    </div>
+                </div>
+                `;
+            } else {
+                summaryContentHtml = `
+                <div class="glass-card rounded-[16px] p-xl text-center py-16 space-y-md border border-outline-variant/20 dark:border-slate-800">
+                    <span class="material-symbols-outlined text-5xl text-on-surface-variant dark:text-slate-400 animate-pulse">psychology</span>
+                    <h3 class="font-headline-md text-on-surface dark:text-slate-200">No AI Summary Created</h3>
+                    <p class="text-on-surface-variant dark:text-slate-400 max-w-md mx-auto">We haven't compiled a summary for this document yet. Click the button below to generate it instantly.</p>
+                    <button onclick="handleGenerateSummary('${state.selectedNoteId}')" class="primary-gradient text-white px-xl py-md rounded-xl font-bold flex items-center justify-center gap-xs mx-auto hover:scale-105 active:scale-95 transition-transform">
+                        <span class="material-symbols-outlined">auto_awesome</span>
+                        Generate AI Summary
+                    </button>
+                </div>
+                `;
+            }
+
+            return `
+            <div class="space-y-lg">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-md">
+                    <div>
+                        <h2 class="font-headline-lg text-on-surface dark:text-slate-100">AI Cognitive Summaries</h2>
+                        <p class="text-on-surface-variant dark:text-slate-400">Deep core concept breakdowns mapped by Luminous Assistant.</p>
+                    </div>
+                    
+                    <div class="flex items-center gap-sm">
+                        <label class="font-bold text-xs uppercase text-on-surface-variant dark:text-slate-400">Active Document:</label>
+                        <select onchange="handleSelectNote(this.value); navigateTo('ai-summary')" class="rounded-lg bg-white dark:bg-slate-800 border-outline-variant dark:border-slate-700 text-sm py-1.5 focus:ring-primary dark:text-slate-200">
+                            ${options}
+                        </select>
+                    </div>
+                </div>
+
+                <div id="summary-content">
+                    ${summaryContentHtml}
+                </div>
+            </div>
+            `;
+        }
+
+        // RENDER: AI QUIZ
+        function renderAIQuiz() {
+            // Dropdown selection
+            let options = '';
+            state.notes.forEach(note => {
+                const selected = note.id === state.selectedNoteId ? 'selected' : '';
+                options += `<option value="${note.id}" ${selected}>${note.name}</option>`;
+            });
+
+            const quizQuestions = state.quizzes[state.selectedNoteId];
+            let quizContentHtml = '';
+
+            if (quizQuestions) {
+                // If complete, render score screen
+                const isFinished = state.activeQuizIndex >= quizQuestions.length;
+                
+                if (isFinished) {
+                    // Calculate correct count
+                    let correctCount = 0;
+                    quizQuestions.forEach((q, idx) => {
+                        if (state.activeQuizAnswers[idx] === q.answer) {
+                            correctCount++;
+                        }
+                    });
+                    
+                    const scorePct = Math.round((correctCount / quizQuestions.length) * 100);
+                    const passed = scorePct >= 70;
+
+                    quizContentHtml = `
+                    <div class="glass-card rounded-[16px] p-xl text-center space-y-lg max-w-xl mx-auto border border-outline-variant/20 dark:border-slate-800">
+                        <div class="w-20 h-20 rounded-full flex items-center justify-center mx-auto ${passed ? 'bg-success-green/10 text-success-green' : 'bg-error-container/20 text-error-red'}">
+                            <span class="material-symbols-outlined text-[48px]">${passed ? 'check_circle' : 'cancel'}</span>
+                        </div>
+                        
+                        <div class="space-y-sm">
+                            <h3 class="font-headline-md text-on-surface dark:text-slate-100">Quiz Completed!</h3>
+                            <p class="text-3xl font-extrabold text-primary dark:text-blue-400">${correctCount} / ${quizQuestions.length}</p>
+                            <p class="text-sm text-on-surface-variant dark:text-slate-400">You scored ${scorePct}% on this evaluation</p>
+                        </div>
+                        
+                        <div class="bg-surface-container-low dark:bg-slate-850 p-md rounded-xl text-left border border-outline-variant/10 dark:border-slate-800">
+                            <p class="font-bold text-xs uppercase tracking-wider text-on-surface-variant dark:text-slate-400 mb-xs">Feedback:</p>
+                            <p class="text-sm text-on-surface dark:text-slate-200">
+                                ${passed ? 
+                                    'Excellent understanding! You have mastered the core materials in this document. Keep going!' : 
+                                    'Reviewing the summary and flashcard stack will help reinforce these concepts. Let\'s try again.'
+                                }
+                            </p>
+                        </div>
+
+                        <div class="flex gap-md justify-center">
+                            <button onclick="handleRestartQuiz()" class="primary-gradient text-white px-lg py-sm rounded-xl font-bold hover:scale-105 active:scale-95 transition-transform">Retake Quiz</button>
+                            <button onclick="navigateTo('ai-summary')" class="px-lg py-sm rounded-xl border border-outline-variant dark:border-slate-700 text-on-surface dark:text-slate-300 font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">Review Summary</button>
+                        </div>
+                    </div>
+                    `;
+                } else {
+                    // Active question
+                    const question = quizQuestions[state.activeQuizIndex];
+                    let optionsButtons = '';
+                    
+                    const answered = state.activeQuizAnswers[state.activeQuizIndex] !== undefined;
+
+                    question.options.forEach((opt, idx) => {
+                        let btnStyle = "border-outline-variant dark:border-slate-750 hover:bg-primary/5 dark:hover:bg-blue-500/10";
+                        let feedbackIcon = "";
+
+                        if (answered) {
+                            const isUserSelection = state.activeQuizAnswers[state.activeQuizIndex] === idx;
+                            const isCorrectAnswer = question.answer === idx;
+
+                            if (isCorrectAnswer) {
+                                btnStyle = "border-success-green bg-success-green/10 text-success-green";
+                                feedbackIcon = `<span class="material-symbols-outlined text-success-green text-md">check_circle</span>`;
+                            } else if (isUserSelection) {
+                                btnStyle = "border-error bg-error-container/20 text-error-red";
+                                feedbackIcon = `<span class="material-symbols-outlined text-error text-md">cancel</span>`;
+                            } else {
+                                btnStyle = "opacity-50 border-outline-variant dark:border-slate-800";
+                            }
+                        }
+
+                        optionsButtons += `
+                        <button onclick="${answered ? '' : `handleAnswerSelect(${idx})`}" class="w-full flex items-center justify-between px-md py-md border rounded-xl font-body-md text-left transition-all ${btnStyle}">
+                            <span>${opt}</span>
+                            ${feedbackIcon}
+                        </button>
+                        `;
+                    });
+
+                    quizContentHtml = `
+                    <div class="glass-card rounded-[16px] p-xl space-y-lg max-w-2xl mx-auto border border-outline-variant/20 dark:border-slate-800">
+                        <div class="flex justify-between items-center border-b border-outline-variant/10 dark:border-slate-850 pb-sm">
+                            <span class="text-xs font-bold uppercase tracking-wider text-primary dark:text-blue-400">Question ${state.activeQuizIndex + 1} of ${quizQuestions.length}</span>
+                            <div class="h-2 w-32 bg-surface-container dark:bg-slate-700 rounded-full overflow-hidden">
+                                <div class="h-full primary-gradient rounded-full" style="width: ${((state.activeQuizIndex + 1) / quizQuestions.length) * 100}%"></div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-md">
+                            <h3 class="font-headline-md text-on-surface dark:text-slate-100">${question.question}</h3>
+                            <div class="space-y-sm">
+                                ${optionsButtons}
+                            </div>
+                        </div>
+
+                        ${answered ? `
+                        <div class="flex justify-end pt-sm">
+                            <button onclick="handleNextQuestion()" class="primary-gradient text-white px-lg py-sm rounded-xl font-bold flex items-center gap-xs hover:scale-105 active:scale-95 transition-transform shadow">
+                                ${state.activeQuizIndex === quizQuestions.length - 1 ? 'Finish Assessment' : 'Next Question'}
+                                <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                            </button>
+                        </div>
+                        ` : ''}
+                    </div>
+                    `;
+                }
+            } else {
+                quizContentHtml = `
+                <div class="glass-card rounded-[16px] p-xl text-center py-16 space-y-md border border-outline-variant/20 dark:border-slate-800">
+                    <span class="material-symbols-outlined text-5xl text-on-surface-variant dark:text-slate-400 animate-pulse">quiz</span>
+                    <h3 class="font-headline-md text-on-surface dark:text-slate-200">No Assessment Loaded</h3>
+                    <p class="text-on-surface-variant dark:text-slate-400 max-w-md mx-auto">Generate a quiz using our AI framework to test your conceptual knowledge on this PDF document.</p>
+                    <button onclick="handleGenerateQuiz('${state.selectedNoteId}')" class="primary-gradient text-white px-xl py-md rounded-xl font-bold flex items-center justify-center gap-xs mx-auto hover:scale-105 active:scale-95 transition-transform">
+                        <span class="material-symbols-outlined">psychology</span>
+                        Compile Interactive Quiz
+                    </button>
+                </div>
+                `;
+            }
+
+            return `
+            <div class="space-y-lg">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-md">
+                    <div>
+                        <h2 class="font-headline-lg text-on-surface dark:text-slate-100">AI Self-Evaluation</h2>
+                        <p class="text-on-surface-variant dark:text-slate-400">Interactive testing generated automatically from study notes.</p>
+                    </div>
+                    
+                    <div class="flex items-center gap-sm">
+                        <label class="font-bold text-xs uppercase text-on-surface-variant dark:text-slate-400">Active Document:</label>
+                        <select onchange="handleSelectNote(this.value); navigateTo('ai-quiz')" class="rounded-lg bg-white dark:bg-slate-800 border-outline-variant dark:border-slate-700 text-sm py-1.5 focus:ring-primary dark:text-slate-200">
+                            ${options}
+                        </select>
+                    </div>
+                </div>
+
+                <div id="quiz-content">
+                    ${quizContentHtml}
+                </div>
+            </div>
+            `;
+        }
+
+        // RENDER: FLASHCARDS
+        function renderFlashcards() {
+            // Dropdown selection
+            let options = '';
+            state.notes.forEach(note => {
+                const selected = note.id === state.selectedNoteId ? 'selected' : '';
+                options += `<option value="${note.id}" ${selected}>${note.name}</option>`;
+            });
+
+            const cards = state.flashcards[state.selectedNoteId];
+            let deckHtml = '';
+
+            if (cards && cards.length > 0) {
+                const card = cards[state.activeFlashcardIndex];
+
+                deckHtml = `
+                <div class="space-y-lg max-w-xl mx-auto">
+                    <!-- Progress -->
+                    <div class="flex justify-between items-center text-xs font-bold text-on-surface-variant dark:text-slate-400 px-md">
+                        <span>CARD ${state.activeFlashcardIndex + 1} OF ${cards.length}</span>
+                        <span>Click card to flip</span>
+                    </div>
+
+                    <!-- Flip Card (3D Container) -->
+                    <div class="flashcard-container h-80 w-full cursor-pointer relative" onclick="handleFlipCard()">
+                        <div class="flashcard-inner w-full h-full glass-card rounded-[24px] border ${state.activeFlashcardFlipped ? 'flashcard-flipped' : ''}">
+                            <!-- Front Side -->
+                            <div class="flashcard-front flex flex-col justify-center items-center p-xl text-center">
+                                <span class="material-symbols-outlined text-primary text-3xl mb-md">style</span>
+                                <h3 class="text-2xl font-extrabold text-on-surface dark:text-white">${card.front}</h3>
+                                <p class="text-xs text-on-surface-variant dark:text-slate-400 mt-8 uppercase tracking-wider font-bold">Show Back</p>
+                            </div>
+                            
+                            <!-- Back Side -->
+                            <div class="flashcard-back flex flex-col justify-center items-center p-xl text-center bg-primary-container/5 dark:bg-slate-850 rounded-[24px]">
+                                <span class="material-symbols-outlined text-secondary text-3xl mb-md">auto_awesome</span>
+                                <p class="text-lg text-on-surface dark:text-slate-200 font-body-md">${card.back}</p>
+                                <p class="text-xs text-on-surface-variant dark:text-slate-400 mt-8 uppercase tracking-wider font-bold">Show Front</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Deck controls -->
+                    <div class="flex justify-between items-center gap-md">
+                        <button onclick="handlePrevCard()" class="px-md py-sm rounded-xl border border-outline-variant dark:border-slate-700 text-on-surface dark:text-slate-355 hover:bg-slate-100 dark:hover:bg-slate-800 font-bold transition-all flex items-center gap-xs">
+                            <span class="material-symbols-outlined text-sm">arrow_back</span>
+                            Prev
+                        </button>
+                        
+                        <div class="flex gap-sm">
+                            <button onclick="handleMarkCard('known')" class="px-lg py-sm rounded-xl bg-success-green/10 hover:bg-success-green/20 text-success-green font-bold text-sm transition-colors">Mark Known</button>
+                            <button onclick="handleMarkCard('review')" class="px-lg py-sm rounded-xl bg-warning-orange/10 hover:bg-warning-orange/20 text-warning-orange font-bold text-sm transition-colors">Needs Review</button>
+                        </div>
+
+                        <button onclick="handleNextCard()" class="px-md py-sm rounded-xl border border-outline-variant dark:border-slate-700 text-on-surface dark:text-slate-355 hover:bg-slate-100 dark:hover:bg-slate-800 font-bold transition-all flex items-center gap-xs">
+                            Next
+                            <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                        </button>
+                    </div>
+                </div>
+                `;
+            } else {
+                deckHtml = `
+                <div class="glass-card rounded-[16px] p-xl text-center py-16 space-y-md border border-outline-variant/20 dark:border-slate-800">
+                    <span class="material-symbols-outlined text-5xl text-on-surface-variant dark:text-slate-400 animate-pulse">style</span>
+                    <h3 class="font-headline-md text-on-surface dark:text-slate-200">No Flashcard Decks Available</h3>
+                    <p class="text-on-surface-variant dark:text-slate-400 max-w-md mx-auto">Assemble flashcards using AI to build study cycles with active recall methods.</p>
+                    <button onclick="handleGenerateFlashcards('${state.selectedNoteId}')" class="primary-gradient text-white px-xl py-md rounded-xl font-bold flex items-center justify-center gap-xs mx-auto hover:scale-105 active:scale-95 transition-transform">
+                        <span class="material-symbols-outlined">auto_awesome</span>
+                        Synthesize Flashcards
+                    </button>
+                </div>
+                `;
+            }
+
+            return `
+            <div class="space-y-lg">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-md">
+                    <div>
+                        <h2 class="font-headline-lg text-on-surface dark:text-slate-100">Smart Flashcards</h2>
+                        <p class="text-on-surface-variant dark:text-slate-400">Review key definitions and core terminology on study cards.</p>
+                    </div>
+                    
+                    <div class="flex items-center gap-sm">
+                        <label class="font-bold text-xs uppercase text-on-surface-variant dark:text-slate-400">Active Document:</label>
+                        <select onchange="handleSelectNote(this.value); navigateTo('flashcards')" class="rounded-lg bg-white dark:bg-slate-800 border-outline-variant dark:border-slate-700 text-sm py-1.5 focus:ring-primary dark:text-slate-200">
+                            ${options}
+                        </select>
+                    </div>
+                </div>
+
+                <div id="flashcards-content">
+                    ${deckHtml}
+                </div>
+            </div>
+            `;
+        }
+
+        // RENDER: STUDY PLANNER
+        function renderStudyPlanner() {
+            return `
+            <div class="space-y-lg">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-md">
+                    <div>
+                        <h2 class="font-headline-lg text-on-surface dark:text-slate-100">Study Planner</h2>
+                        <p class="text-on-surface-variant dark:text-slate-400">Organize and map out daily study targets.</p>
+                    </div>
+                    
+                    <button onclick="openPlannerModal()" class="primary-gradient text-white px-lg py-sm rounded-xl font-bold flex items-center gap-xs hover:scale-105 active:scale-95 transition-transform shadow-lg">
+                        <span class="material-symbols-outlined">add</span>
+                        Add Session
+                    </button>
+                </div>
+
+                <div class="grid lg:grid-cols-3 gap-xl">
+                    <!-- Calendar View (Left 2 Columns) -->
+                    <div class="lg:col-span-2 glass-card p-lg rounded-[16px] border border-outline-variant/20 dark:border-slate-800">
+                        <div class="flex justify-between items-center mb-md border-b border-outline-variant/10 dark:border-slate-850 pb-sm">
+                            <h3 class="font-bold text-lg text-on-surface dark:text-slate-100">July 2026</h3>
+                            <div class="flex gap-xs">
+                                <button class="p-1 rounded border border-outline-variant dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-on-surface dark:text-slate-355">
+                                    <span class="material-symbols-outlined text-sm">chevron_left</span>
+                                </button>
+                                <button class="p-1 rounded border border-outline-variant dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-on-surface dark:text-slate-355">
+                                    <span class="material-symbols-outlined text-sm">chevron_right</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Calendar Days Grid -->
+                        <div class="grid grid-cols-7 gap-1 text-center font-bold text-xs text-on-surface-variant dark:text-slate-400 uppercase mb-md">
+                            <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+                        </div>
+                        <div class="grid grid-cols-7 gap-2 h-72" id="calendar-days">
+                            <!-- Injected by post-render script (July 1 to 31) -->
+                            ${generateCalendarDays()}
+                        </div>
+                    </div>
+
+                    <!-- Selected Day's Schedule (Right Column) -->
+                    <div class="glass-card p-lg rounded-[16px] border border-outline-variant/20 dark:border-slate-800">
+                        <h3 class="font-bold text-lg text-on-surface dark:text-slate-100 mb-md border-b border-outline-variant/10 dark:border-slate-850 pb-sm" id="planner-schedule-title">
+                            Schedule: July 15, 2026
+                        </h3>
+                        <div class="space-y-sm overflow-y-auto max-h-72" id="planner-sessions-container">
+                            <!-- Injected dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Planner Modal (Hidden by Default) -->
+            <div id="planner-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-md">
+                <div class="glass-card w-full max-w-md p-lg rounded-[24px] space-y-md border border-white/20">
+                    <div class="flex justify-between items-center border-b border-outline-variant/10 dark:border-slate-850 pb-sm">
+                        <h3 class="font-bold text-lg text-on-surface dark:text-slate-100">Schedule Study Session</h3>
+                        <button onclick="closePlannerModal()" class="text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined">close</span></button>
+                    </div>
+
+                    <form onsubmit="handleNewSessionSubmit(event)" class="space-y-md">
+                        <div class="space-y-xs">
+                            <label class="text-xs font-bold uppercase tracking-wider text-on-surface-variant dark:text-slate-400">Subject / Title</label>
+                            <input id="session-title" class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-lg py-sm px-md focus:ring-2 focus:ring-primary/50 text-sm text-on-surface dark:text-slate-100" placeholder="e.g. Organic Chemistry Study" required />
+                        </div>
+                        <div class="space-y-xs">
+                            <label class="text-xs font-bold uppercase tracking-wider text-on-surface-variant dark:text-slate-400">Description</label>
+                            <input id="session-desc" class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-lg py-sm px-md focus:ring-2 focus:ring-primary/50 text-sm text-on-surface dark:text-slate-100" placeholder="e.g. Focus on mechanism pathways" required />
+                        </div>
+                        <div class="grid grid-cols-2 gap-sm">
+                            <div class="space-y-xs">
+                                <label class="text-xs font-bold uppercase tracking-wider text-on-surface-variant dark:text-slate-400">Start Time</label>
+                                <input id="session-time" type="time" class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-lg py-sm px-md focus:ring-2 focus:ring-primary/50 text-sm text-on-surface dark:text-slate-100" required />
+                            </div>
+                            <div class="space-y-xs">
+                                <label class="text-xs font-bold uppercase tracking-wider text-on-surface-variant dark:text-slate-400">Duration (Minutes)</label>
+                                <input id="session-duration" type="number" min="15" max="300" step="15" class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-lg py-sm px-md focus:ring-2 focus:ring-primary/50 text-sm text-on-surface dark:text-slate-100" placeholder="60" required />
+                            </div>
+                        </div>
+                        <button type="submit" class="w-full primary-gradient text-white py-sm rounded-xl font-bold hover:scale-102 transition-transform shadow-md shimmer-btn">
+                            Save Session
+                        </button>
+                    </form>
+                </div>
+            </div>
+            `;
+        }
+
+        function generateCalendarDays() {
+            let html = '';
+            // Pre-days padding (July 2026 starts on Wednesday, so Mon=29 Jun, Tue=30 Jun -> 2 empty spots)
+            html += `<div class="opacity-0"></div><div class="opacity-0"></div>`;
+            
+            for(let day = 1; day <= 31; day++) {
+                const dayStr = day < 10 ? `0${day}` : `${day}`;
+                const dateVal = `2026-07-${dayStr}`;
+                const isSelected = dateVal === state.selectedPlannerDate;
+                
+                // Check if has sessions
+                const hasSessions = state.planner.some(s => s.date === dateVal);
+                
+                let style = "flex flex-col items-center justify-center rounded-xl transition-all cursor-pointer ";
+                if (isSelected) {
+                    style += "bg-primary text-white font-bold shadow-md shadow-primary/20 scale-105";
+                } else {
+                    style += "hover:bg-slate-100 dark:hover:bg-slate-850 dark:text-slate-305";
+                }
+
+                html += `
+                <div onclick="handleSelectPlannerDate('${dateVal}')" class="${style} relative">
+                    <span class="text-sm">${day}</span>
+                    ${hasSessions && !isSelected ? '<span class="absolute bottom-1 w-1.5 h-1.5 bg-secondary rounded-full"></span>' : ''}
+                </div>
+                `;
+            }
+            return html;
+        }
+
+        // RENDER: PERFORMANCE
+        function renderPerformance() {
+            // Build recent quiz attempts HTML
+            let attemptsHtml = '';
+            state.quizAttempts.forEach(at => {
+                attemptsHtml += `
+                <div class="flex justify-between items-center py-sm border-b border-outline-variant/10 dark:border-slate-850">
+                    <div>
+                        <p class="font-bold text-on-surface dark:text-slate-200 text-sm">${at.noteName}</p>
+                        <p class="text-xs text-on-surface-variant dark:text-slate-400">Attempted: ${at.date}</p>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-sm font-bold text-success-green">${at.score}</span>
+                        <p class="text-[10px] text-on-surface-variant dark:text-slate-400 font-bold">${at.percentage}% accuracy</p>
+                    </div>
+                </div>
+                `;
+            });
+
+            if (state.quizAttempts.length === 0) {
+                attemptsHtml = `<p class="text-on-surface-variant dark:text-slate-400 text-sm">No quizzes completed yet.</p>`;
+            }
+
+            return `
+            <div class="space-y-lg">
+                <h2 class="font-headline-lg text-on-surface dark:text-slate-100">Performance Analytics</h2>
+                <p class="text-on-surface-variant dark:text-slate-400">Monitor study progression cycles, quiz metrics, and review timelines.</p>
+
+                <div class="grid md:grid-cols-2 gap-xl">
+                    <!-- Left: Analytics Charts -->
+                    <div class="space-y-xl">
+                        <!-- Chart 1 -->
+                        <div class="glass-card p-lg rounded-[16px] border border-outline-variant/20 dark:border-slate-800">
+                            <h3 class="font-bold text-lg text-on-surface dark:text-slate-100 mb-md border-b border-outline-variant/10 dark:border-slate-850 pb-sm">Weekly Study Hours (Detailed)</h3>
+                            <div class="flex items-end justify-between h-48 gap-sm px-md">
+                                <div class="w-full bg-primary/10 rounded-t-lg transition-all hover:bg-primary" style="height: 35%" title="Mon: 3h"></div>
+                                <div class="w-full bg-primary/10 rounded-t-lg transition-all hover:bg-primary" style="height: 60%" title="Tue: 5h"></div>
+                                <div class="w-full bg-primary/10 rounded-t-lg transition-all hover:bg-primary" style="height: 48%" title="Wed: 4h"></div>
+                                <div class="w-full bg-primary/10 rounded-t-lg transition-all hover:bg-primary" style="height: 80%" title="Thu: 6.5h"></div>
+                                <div class="w-full bg-primary rounded-t-lg transition-all shadow shadow-primary/20" style="height: 95%" title="Fri: 8h"></div>
+                                <div class="w-full bg-primary/10 rounded-t-lg transition-all hover:bg-primary" style="height: 55%" title="Sat: 4.5h"></div>
+                                <div class="w-full bg-primary/10 rounded-t-lg transition-all hover:bg-primary" style="height: 25%" title="Sun: 2h"></div>
+                            </div>
+                            <div class="flex justify-between mt-sm text-xs text-on-surface-variant dark:text-slate-400 px-md font-bold">
+                                <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+                            </div>
+                        </div>
+
+                        <!-- Chart 2 -->
+                        <div class="glass-card p-lg rounded-[16px] border border-outline-variant/20 dark:border-slate-800">
+                            <h3 class="font-bold text-lg text-on-surface dark:text-slate-100 mb-md border-b border-outline-variant/10 dark:border-slate-850 pb-sm">Evaluation Strengths by Category</h3>
+                            <div class="space-y-sm">
+                                <div class="space-y-xs">
+                                    <div class="flex justify-between text-sm">
+                                        <span class="text-on-surface-variant dark:text-slate-350">Science & Chemistry</span>
+                                        <span class="font-bold">92% (Excellent)</span>
+                                    </div>
+                                    <div class="w-full h-3 bg-surface-container dark:bg-slate-700 rounded-full overflow-hidden">
+                                        <div class="h-full bg-success-green rounded-full animate-pulse" style="width: 92%"></div>
+                                    </div>
+                                </div>
+                                <div class="space-y-xs">
+                                    <div class="flex justify-between text-sm">
+                                        <span class="text-on-surface-variant dark:text-slate-355">Quantum Physics</span>
+                                        <span class="font-bold">100% (Mastered)</span>
+                                    </div>
+                                    <div class="w-full h-3 bg-surface-container dark:bg-slate-700 rounded-full overflow-hidden">
+                                        <div class="h-full bg-primary rounded-full" style="width: 100%"></div>
+                                    </div>
+                                </div>
+                                <div class="space-y-xs">
+                                    <div class="flex justify-between text-sm">
+                                        <span class="text-on-surface-variant dark:text-slate-355">General Humanities</span>
+                                        <span class="font-bold">78% (Proficient)</span>
+                                    </div>
+                                    <div class="w-full h-3 bg-surface-container dark:bg-slate-700 rounded-full overflow-hidden">
+                                        <div class="h-full bg-warning-orange rounded-full" style="width: 78%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Quiz evaluation logs -->
+                    <div class="glass-card p-lg rounded-[16px] border border-outline-variant/20 dark:border-slate-800 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-bold text-lg text-on-surface dark:text-slate-100 mb-md border-b border-outline-variant/10 dark:border-slate-850 pb-sm">Academic Test Log</h3>
+                            <div class="space-y-md">
+                                ${attemptsHtml}
+                            </div>
+                        </div>
+                        
+                        <div class="bg-primary/5 dark:bg-blue-500/10 p-md rounded-xl border border-primary/10 dark:border-blue-500/20 mt-xl">
+                            <h4 class="font-bold text-primary dark:text-blue-400 text-sm mb-xs">AI Performance Review:</h4>
+                            <p class="text-xs text-on-surface-variant dark:text-slate-355 leading-relaxed">
+                                You are tracking **12% higher** study hours compared to last week. Core conceptual scores remain robust, with **Physics** leading at 100%. Study scheduling on Tuesdays is recommended to boost consistency.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            `;
+        }
+
+        // RENDER: SETTINGS
+        function renderSettings() {
+            return `
+            <div class="glass-card p-lg md:p-xl rounded-[24px] max-w-2xl mx-auto border border-outline-variant/20 dark:border-slate-800 space-y-lg">
+                <div class="border-b border-outline-variant/10 dark:border-slate-850 pb-md">
+                    <h2 class="font-headline-lg text-on-surface dark:text-slate-100">Account Settings</h2>
+                    <p class="text-on-surface-variant dark:text-slate-400">Manage your profile, academic targets, and interface themes.</p>
+                </div>
+
+                <form onsubmit="handleSettingsUpdate(event)" class="space-y-lg">
+                    <!-- Profile Section -->
+                    <div class="space-y-md">
+                        <h3 class="font-bold text-on-surface dark:text-slate-200">Personal Information</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+                            <div class="space-y-xs">
+                                <label class="text-xs font-bold uppercase tracking-wider text-on-surface-variant dark:text-slate-400">Full Name</label>
+                                <input id="settings-name" class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-lg py-sm px-md focus:ring-2 focus:ring-primary/50 text-sm text-on-surface dark:text-slate-100" value="${state.currentUser.fullName}" required />
+                            </div>
+                            <div class="space-y-xs">
+                                <label class="text-xs font-bold uppercase tracking-wider text-on-surface-variant dark:text-slate-400">Email Address</label>
+                                <input id="settings-email" type="email" class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-lg py-sm px-md focus:ring-2 focus:ring-primary/50 text-sm text-on-surface dark:text-slate-100" value="${state.currentUser.email}" required />
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Target Goals -->
+                    <div class="space-y-md pt-md border-t border-outline-variant/10 dark:border-slate-850">
+                        <h3 class="font-bold text-on-surface dark:text-slate-200">Study Goals</h3>
+                        <div class="space-y-xs">
+                            <label class="text-xs font-bold uppercase tracking-wider text-on-surface-variant dark:text-slate-400">Daily Goal Target (%)</label>
+                            <input id="settings-goal" type="number" min="5" max="100" class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-lg py-sm px-md focus:ring-2 focus:ring-primary/50 text-sm text-on-surface dark:text-slate-100" value="${state.studyGoalTarget}" required />
+                        </div>
+                    </div>
+
+                    <!-- Action buttons -->
+                    <div class="flex justify-end gap-md pt-lg border-t border-outline-variant/10 dark:border-slate-850">
+                        <button type="submit" class="primary-gradient text-white px-xl py-md rounded-xl font-bold hover:scale-105 active:scale-95 transition-transform shadow-lg shimmer-btn">
+                            Save Changes
+                        </button>
+                    </div>
+                </form>
+            </div>
+            `;
+        }
+
+        // EVENT HANDLERS & LOGIC
+
+        // Auth: Registration
+        function toggleAdmin() {
+            const panel = document.getElementById('adminPanel');
+            const chevron = document.getElementById('adminChevron');
+            panel.classList.toggle('hidden');
+            chevron.classList.toggle('rotate-180');
+        }
+
+        function validateEmail(input) {
+            const validIcon = document.getElementById('emailValidation');
+            const errorMsg = document.getElementById('emailError');
+            const container = input.parentElement;
+            
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (re.test(input.value)) {
+                validIcon.classList.remove('opacity-0');
+                validIcon.classList.add('opacity-100', 'text-green-600');
+                errorMsg.classList.add('hidden');
+                container.classList.remove('border-error');
+            } else {
+                validIcon.classList.add('opacity-0');
+                if(input.value.length > 5) {
+                    errorMsg.classList.remove('hidden');
+                    container.classList.add('border-error');
+                }
+            }
+        }
+
+        function checkStrength(password) {
+            const bar = document.getElementById('strengthBar');
+            const text = document.getElementById('strengthText');
+            let strength = 0;
+            
+            if (password.length > 5) strength += 20;
+            if (password.length > 8) strength += 20;
+            if (/[A-Z]/.test(password)) strength += 20;
+            if (/[0-9]/.test(password)) strength += 20;
+            if (/[^A-Za-z0-9]/.test(password)) strength += 20;
+
+            bar.style.width = strength + '%';
+            
+            if (strength <= 40) {
+                bar.classList.add('bg-error');
+                bar.classList.remove('bg-orange-400', 'bg-green-500');
+                text.innerText = 'Weak password';
+                text.className = 'text-xs font-label-sm text-error';
+            } else if (strength <= 80) {
+                bar.classList.add('bg-orange-400');
+                bar.classList.remove('bg-error', 'bg-green-500');
+                text.innerText = 'Fairly strong';
+                text.className = 'text-xs font-label-sm text-orange-400';
+            } else {
+                bar.classList.add('bg-green-500');
+                bar.classList.remove('bg-error', 'bg-orange-400');
+                text.innerText = 'Highly secure';
+                text.className = 'text-xs font-label-sm text-green-500';
+            }
+        }
+
+        function handleRegisterSubmit(e) {
+            e.preventDefault();
+            const fullName = document.getElementById('fullName').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const adminKey = document.getElementById('adminKey').value;
+
+            if (password !== confirmPassword) {
+                alert("Passwords do not match!");
+                return;
+            }
+
+            const isAcademic = email.includes('.edu') || email.includes('univ') || email.includes('.ac');
+            if(!isAcademic && email.length > 5) {
+                alert("Warning: academic emails are highly recommended.");
+            }
+
+            // Create user
+            const users = JSON.parse(localStorage.getItem('study_assistant_registered_users')) || [];
+            const userExists = users.some(u => u.email === email);
+            if (userExists) {
+                alert("User with this email already exists!");
+                return;
+            }
+
+            const newUser = {
+                fullName,
+                email,
+                password,
+                isAdmin: adminKey === 'SECRET_KEY_LUMINOUS', // Custom secret admin registration logic
+                role: adminKey === 'SECRET_KEY_LUMINOUS' ? 'Lead Admin Scholar' : 'AI Scholar',
+                avatar: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDiRA3kxRUp3EtY8oIkZsfNa1mzKBKZ-ZyQ9uR1iltMRwmoJgGA1IcDzpJahU7kd3YHUPapnKL6S_88eCGCnnwXetC6DBwua-S9xcNL_OTvWR_1pYH2Ca6300Go0KhTQhpcPnqAkHvaKdUfP5ub4MQGfKshYtfBOPQK_IldPrhPRDI8e2v0HdtyCL_bKxTHADFt9e4jPG7OkGEaUyRGGjfUwUWyyLn-u27iMDr6weIyA8Fi2gUL3o9RZE-ZudFj2NBLLCac5_qDaHU'
+            };
+
+            users.push(newUser);
+            localStorage.setItem('study_assistant_registered_users', JSON.stringify(users));
+
+            alert("Account created successfully! Redirecting to login...");
+            showAuthLayout('login');
+        }
+
+        // Auth: Login
+        function handleLoginSubmit(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            const users = JSON.parse(localStorage.getItem('study_assistant_registered_users')) || [];
+            
+            // Add default mockup user if users list is empty
+            if (users.length === 0) {
+                users.push({
+                    fullName: 'Alex Rivers',
+                    email: 'alex@university.edu',
+                    password: 'password',
+                    isAdmin: true,
+                    role: 'AI Scholar',
+                    avatar: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDiRA3kxRUp3EtY8oIkZsfNa1mzKBKZ-ZyQ9uR1iltMRwmoJgGA1IcDzpJahU7kd3YHUPapnKL6S_88eCGCnnwXetC6DBwua-S9xcNL_OTvWR_1pYH2Ca6300Go0KhTQhpcPnqAkHvaKdUfP5ub4MQGfKshYtfBOPQK_IldPrhPRDI8e2v0HdtyCL_bKxTHADFt9e4jPG7OkGEaUyRGGjfUwUWyyLn-u27iMDr6weIyA8Fi2gUL3o9RZE-ZudFj2NBLLCac5_qDaHU'
+                });
+                localStorage.setItem('study_assistant_registered_users', JSON.stringify(users));
+            }
+
+            const user = users.find(u => u.email === email && u.password === password);
+            if (user) {
+                state.currentUser = user;
+                localStorage.setItem('study_assistant_logged_in_user', JSON.stringify(user));
+                saveState();
+                showAppLayout();
+                navigateTo('dashboard');
+            } else {
+                alert("Invalid email or password!");
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('study_assistant_logged_in_user');
+            state.currentUser = null;
+            showAuthLayout('login');
+        }
+
+        // Global Navigation / UI helpers
+        function toggleMobileMenu() {
+            document.getElementById('mobile-nav').classList.toggle('hidden');
+        }
+
+        function toggleNotificationBadge() {
+            document.getElementById('notif-badge').classList.toggle('hidden');
+        }
+
+        // Dark/Light Mode toggle
+        function toggleDarkMode() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            state.theme = isDark ? 'dark' : 'light';
+            document.getElementById('dark-mode-icon').innerText = isDark ? 'light_mode' : 'dark_mode';
+            saveState();
+        }
+
+        function handleSelectNote(noteId) {
+            state.selectedNoteId = noteId;
+            state.activeQuizIndex = 0;
+            state.activeQuizAnswers = {};
+            state.activeFlashcardIndex = 0;
+            state.activeFlashcardFlipped = false;
+            saveState();
+        }
+
+        function handleNoteAction(noteId, action) {
+            handleSelectNote(noteId);
+            navigateTo(`ai-${action}` === 'ai-flashcards' ? 'flashcards' : `ai-${action}`);
+        }
+
+        function handleViewNote(noteId) {
+            handleSelectNote(noteId);
+            navigateTo('ai-summary');
+        }
+
+        // PDF Upload logic
+        function triggerFileInput() {
+            document.getElementById('fileInput').click();
+        }
+
+        function handleDragOver(e) {
+            e.preventDefault();
+            document.getElementById('dropzone').classList.add('border-primary', 'bg-primary/5');
+        }
+
+        function handleDragLeave(e) {
+            e.preventDefault();
+            document.getElementById('dropzone').classList.remove('border-primary', 'bg-primary/5');
+        }
+
+        function handleDrop(e) {
+            e.preventDefault();
+            document.getElementById('dropzone').classList.remove('border-primary', 'bg-primary/5');
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                processUploadedFile(files[0]);
+            }
+        }
+
+        function handleFileSelect(e) {
+            const files = e.target.files;
+            if (files.length > 0) {
+                processUploadedFile(files[0]);
+            }
+        }
+
+        function processUploadedFile(file) {
+            if (file.type !== 'application/pdf') {
+                alert('Please upload a valid PDF file.');
+                return;
+            }
+
+            document.getElementById('dropzone').classList.add('hidden');
+            const progressContainer = document.getElementById('upload-progress-container');
+            progressContainer.classList.remove('hidden');
+            document.getElementById('uploading-file-name').innerText = `Uploading and analyzing ${file.name}...`;
+
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += 10;
+                document.getElementById('upload-pct').innerText = `${progress}%`;
+                document.getElementById('upload-pct-bar').style.width = `${progress}%`;
+                
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    
+                    // Add file to local state notes
+                    const newNoteId = (state.notes.length + 1).toString();
+                    const newNote = {
+                        id: newNoteId,
+                        name: file.name,
+                        time: 'Just now',
+                        timestamp: Date.now(),
+                        size: `${(file.size / (1024 * 1024)).toFixed(1)} MB`
+                    };
+                    
+                    state.notes.unshift(newNote);
+                    state.selectedNoteId = newNoteId;
+                    
+                    // Auto-generate AI assets
+                    state.summaries[newNoteId] = {
+                        title: `${file.name.replace('.pdf', '')} Summary`,
+                        takeaways: [
+                            `Core thesis: Analysis of terms and concepts present in ${file.name}.`,
+                            'Significant correlation identified between the main variables in section 2.',
+                            'Evaluation metrics show progressive gains when using active recall frameworks.',
+                            'Conclusion suggests deeper integration of systematic pipelines for optimal outcomes.'
+                        ],
+                        summaryText: `This generated summary encapsulates the core paradigms analyzed in ${file.name}. The literature highlights essential structural methodologies, reinforcing primary parameters with empirical validations.`
+                    };
+
+                    state.quizzes[newNoteId] = [
+                        { question: `What is the main subject discussed in ${file.name}?`, options: ['Primary system protocols', 'Systematic integration paradigms', 'Qualitative analytical models', 'Empirical research validation'], answer: 1 },
+                        { question: 'Which methodology is noted for driving optimal learning outcomes?', options: ['Passive reading', 'Structured active recall', 'Rote memorization', 'Spaced repetition alone'], answer: 1 }
+                    ];
+
+                    state.flashcards[newNoteId] = [
+                        { front: 'Integrative Paradigm', back: 'A framework merging separate components into a unified cognitive model.' },
+                        { front: 'Active Recall', back: 'A learning practice where the mind is actively stimulated to recall information from memory.' }
+                    ];
+
+                    saveState();
+                    
+                    setTimeout(() => {
+                        alert('PDF upload and AI generation completed successfully!');
+                        navigateTo('my-notes');
+                    }, 500);
+                }
+            }, 150);
+        }
+
+        // Delete note
+        function handleDeleteNote(noteId) {
+            if (confirm("Are you sure you want to delete this note and its generated assets?")) {
+                state.notes = state.notes.filter(n => n.id !== noteId);
+                delete state.summaries[noteId];
+                delete state.quizzes[noteId];
+                delete state.flashcards[noteId];
+                
+                if (state.selectedNoteId === noteId && state.notes.length > 0) {
+                    state.selectedNoteId = state.notes[0].id;
+                }
+                
+                saveState();
+                
+                // Re-render active subscreen
+                const activeNav = document.querySelector('.text-primary.font-bold');
+                if (activeNav) {
+                    const screen = activeNav.id.replace('nav-', '');
+                    navigateTo(screen);
+                }
+            }
+        }
+
+        // AI Summary action
+        function handleGenerateSummary(noteId) {
+            state.summaries[noteId] = {
+                title: 'AI Synthesis Summary',
+                takeaways: [
+                    'Detailed review of methodology protocols.',
+                    'Data compilation models reveal positive correlation coefficients.',
+                    'Iterative adjustments show diminishing returns in section 5.'
+                ],
+                summaryText: 'Synthesized core takeaways mapped automatically from your PDF file. Reviews structured patterns and primary analytical indices.'
+            };
+            saveState();
+            navigateTo('ai-summary');
+        }
+
+        // AI Quiz actions
+        function handleGenerateQuiz(noteId) {
+            state.quizzes[noteId] = [
+                { question: 'What is the baseline validation criteria?', options: ['Quantitative margins', 'Systematic consensus', 'Algorithmic limits', 'Direct input parameters'], answer: 1 },
+                { question: 'Iterative adjustments yield what kind of returns in the later stages?', options: ['Exponential gains', 'Linear progress', 'Diminishing returns', 'Unstable variance'], answer: 2 }
+            ];
+            saveState();
+            navigateTo('ai-quiz');
+        }
+
+        function handleAnswerSelect(idx) {
+            state.activeQuizAnswers[state.activeQuizIndex] = idx;
+            saveState();
+            navigateTo('ai-quiz');
+        }
+
+        function handleNextQuestion() {
+            state.activeQuizIndex++;
+            saveState();
+            navigateTo('ai-quiz');
+        }
+
+        function handleRestartQuiz() {
+            // Log attempt
+            const quizQuestions = state.quizzes[state.selectedNoteId];
+            let correctCount = 0;
+            quizQuestions.forEach((q, idx) => {
+                if (state.activeQuizAnswers[idx] === q.answer) {
+                    correctCount++;
+                }
+            });
+            const scorePct = Math.round((correctCount / quizQuestions.length) * 100);
+            
+            const note = state.notes.find(n => n.id === state.selectedNoteId);
+            const attempt = {
+                id: 'attempt_' + Date.now(),
+                noteName: note ? note.name : 'Unknown Note',
+                score: `${correctCount}/${quizQuestions.length}`,
+                percentage: scorePct,
+                date: 'Just now'
+            };
+            state.quizAttempts.unshift(attempt);
+
+            state.activeQuizIndex = 0;
+            state.activeQuizAnswers = {};
+            saveState();
+            navigateTo('ai-quiz');
+        }
+
+        // AI Flashcards actions
+        function handleGenerateFlashcards(noteId) {
+            state.flashcards[noteId] = [
+                { front: 'Core Parameter', back: 'The primary variable that determines the system baseline configuration.' },
+                { front: 'Diminishing Returns', back: 'A point where the level of profits or benefits gained is less than the amount of money or energy invested.' }
+            ];
+            saveState();
+            navigateTo('flashcards');
+        }
+
+        function handleFlipCard() {
+            state.activeFlashcardFlipped = !state.activeFlashcardFlipped;
+            // Update UI class
+            const inner = document.querySelector('.flashcard-inner');
+            if (inner) {
+                inner.classList.toggle('flashcard-flipped', state.activeFlashcardFlipped);
+            }
+        }
+
+        function handlePrevCard() {
+            const cards = state.flashcards[state.selectedNoteId];
+            if (state.activeFlashcardIndex > 0) {
+                state.activeFlashcardIndex--;
+                state.activeFlashcardFlipped = false;
+                saveState();
+                navigateTo('flashcards');
+            }
+        }
+
+        function handleNextCard() {
+            const cards = state.flashcards[state.selectedNoteId];
+            if (state.activeFlashcardIndex < cards.length - 1) {
+                state.activeFlashcardIndex++;
+                state.activeFlashcardFlipped = false;
+                saveState();
+                navigateTo('flashcards');
+            }
+        }
+
+        function handleMarkCard(type) {
+            alert(`Card marked as: ${type}`);
+            handleNextCard();
+        }
+
+        // Planner actions
+        function handleSelectPlannerDate(dateVal) {
+            state.selectedPlannerDate = dateVal;
+            saveState();
+            navigateTo('study-planner');
+        }
+
+        function updatePlannerSessions() {
+            const container = document.getElementById('planner-sessions-container');
+            const title = document.getElementById('planner-schedule-title');
+            if (!container || !title) return;
+
+            // Formatted title
+            const date = new Date(state.selectedPlannerDate);
+            const options = { month: 'long', day: 'numeric', year: 'numeric' };
+            title.innerText = `Schedule: ${date.toLocaleDateString('en-US', options)}`;
+
+            const sessions = state.planner.filter(s => s.date === state.selectedPlannerDate);
+            let html = '';
+
+            sessions.forEach(s => {
+                html += `
+                <div class="p-md rounded-xl bg-white/50 dark:bg-slate-800/50 border border-outline-variant/10 dark:border-slate-850 flex justify-between items-center">
+                    <div>
+                        <p class="font-bold text-on-surface dark:text-slate-200 text-sm">${s.title}</p>
+                        <p class="text-xs text-on-surface-variant dark:text-slate-400">${s.time}</p>
+                        <p class="text-xs text-on-surface-variant dark:text-slate-400 italic">${s.desc}</p>
+                    </div>
+                    <div>
+                        ${s.done ? 
+                            `<span class="material-symbols-outlined text-success-green">check_circle</span>` : 
+                            `<button onclick="toggleSessionDone('${s.id}')" class="text-xs bg-primary/10 dark:bg-blue-500/20 text-primary dark:text-blue-400 font-bold px-3 py-1 rounded-full hover:bg-primary/20">Mark Done</button>`
+                        }
+                    </div>
+                </div>
+                `;
+            });
+
+            if (sessions.length === 0) {
+                html = `<p class="text-xs text-on-surface-variant dark:text-slate-400 italic text-center py-8">No scheduled sessions for this day.</p>`;
+            }
+
+            container.innerHTML = html;
+        }
+
+        function toggleSessionDone(id) {
+            const session = state.planner.find(s => s.id === id);
+            if (session) {
+                session.done = !session.done;
+                
+                // Update study goal target slightly
+                if(session.done) {
+                    state.studyGoalTarget = Math.min(state.studyGoalTarget + 15, 100);
+                } else {
+                    state.studyGoalTarget = Math.max(state.studyGoalTarget - 15, 0);
+                }
+
+                saveState();
+                
+                // Re-render active screen
+                const activeNav = document.querySelector('.text-primary.font-bold');
+                if (activeNav) {
+                    const screen = activeNav.id.replace('nav-', '');
+                    navigateTo(screen);
+                }
+            }
+        }
+
+        function openPlannerModal() {
+            document.getElementById('planner-modal').classList.remove('hidden');
+        }
+
+        function closePlannerModal() {
+            document.getElementById('planner-modal').classList.add('hidden');
+        }
+
+        function handleNewSessionSubmit(e) {
+            e.preventDefault();
+            const title = document.getElementById('session-title').value;
+            const desc = document.getElementById('session-desc').value;
+            const time = document.getElementById('session-time').value;
+            const duration = document.getElementById('session-duration').value;
+
+            const formattedTime = formatTimeStr(time, duration);
+
+            const newSession = {
+                id: 'session_' + Date.now(),
+                date: state.selectedPlannerDate,
+                title,
+                time: formattedTime,
+                desc,
+                done: false
+            };
+
+            state.planner.push(newSession);
+            saveState();
+            closePlannerModal();
+            navigateTo('study-planner');
+        }
+
+        function formatTimeStr(time, duration) {
+            const [hours, minutes] = time.split(':');
+            let h = parseInt(hours);
+            const m = parseInt(minutes);
+            const ampm = h >= 12 ? 'PM' : 'AM';
+            h = h % 12;
+            h = h ? h : 12;
+            const minStr = m < 10 ? '0'+m : m;
+            
+            const totalMin = m + parseInt(duration);
+            let endH = (h + Math.floor(totalMin / 60)) % 12;
+            endH = endH ? endH : 12;
+            const endM = totalMin % 60;
+            const endMinStr = endM < 10 ? '0'+endM : endM;
+            const endAmpm = (parseInt(hours) + Math.floor(totalMin / 60)) >= 12 ? 'PM' : 'AM';
+
+            return `${h}:${minStr} ${ampm} - ${endH}:${endMinStr} ${endAmpm}`;
+        }
+
+        // Settings update
+        function handleSettingsUpdate(e) {
+            e.preventDefault();
+            const newName = document.getElementById('settings-name').value;
+            const newEmail = document.getElementById('settings-email').value;
+            const newGoal = document.getElementById('settings-goal').value;
+
+            state.currentUser.fullName = newName;
+            state.currentUser.email = newEmail;
+            state.studyGoalTarget = parseInt(newGoal);
+
+            const users = JSON.parse(localStorage.getItem('study_assistant_registered_users')) || [];
+            const idx = users.findIndex(u => u.email === state.currentUser.email);
+            if(idx !== -1) {
+                users[idx] = state.currentUser;
+                localStorage.setItem('study_assistant_registered_users', JSON.stringify(users));
+            }
+            
+            localStorage.setItem('study_assistant_logged_in_user', JSON.stringify(state.currentUser));
+            saveState();
+            
+            alert('Settings updated successfully!');
+            showAppLayout();
+            navigateTo('settings');
+        }
+
+        // Search logic
+        function handleSearch(val) {
+            if (val.trim() === '') {
+                const activeNav = document.querySelector('.text-primary.font-bold');
+                if (activeNav) {
+                    const screen = activeNav.id.replace('nav-', '');
+                    if (screen === 'my-notes') {
+                        renderScreen('my-notes');
+                    }
+                }
+                return;
+            }
+
+            const filteredNotes = state.notes.filter(n => n.name.toLowerCase().includes(val.toLowerCase()));
+            const activeNav = document.querySelector('.text-primary.font-bold');
+            
+            if (activeNav && activeNav.id === 'nav-my-notes') {
+                let noteCards = '';
+                filteredNotes.forEach(note => {
+                    noteCards += `
+                    <div class="glass-card p-lg rounded-[16px] hover:-translate-y-1 transition-all flex flex-col justify-between h-48 border border-outline-variant/20 dark:border-slate-800">
+                        <div>
+                            <div class="flex justify-between items-start mb-sm">
+                                <span class="material-symbols-outlined text-red-500 text-3xl">picture_as_pdf</span>
+                                <button onclick="handleDeleteNote('${note.id}')" class="text-on-surface-variant hover:text-error transition-colors p-1">
+                                    <span class="material-symbols-outlined text-sm">delete</span>
+                                </button>
+                            </div>
+                            <h4 class="font-bold truncate text-on-surface dark:text-slate-200 mb-base" title="${note.name}">${note.name}</h4>
+                            <p class="text-xs text-on-surface-variant dark:text-slate-400">Added: ${note.time} • ${note.size}</p>
+                        </div>
+                        
+                        <div class="grid grid-cols-3 gap-xs pt-sm border-t border-outline-variant/10 dark:border-slate-850">
+                            <button onclick="handleNoteAction('${note.id}', 'summary')" class="py-1 rounded bg-primary/5 hover:bg-primary/10 dark:bg-blue-500/10 dark:hover:bg-blue-500/20 text-[11px] font-bold text-primary dark:text-blue-400 transition-colors text-center">Summary</button>
+                            <button onclick="handleNoteAction('${note.id}', 'quiz')" class="py-1 rounded bg-secondary/5 hover:bg-secondary/10 dark:bg-purple-500/10 dark:hover:bg-purple-500/20 text-[11px] font-bold text-secondary dark:text-purple-400 transition-colors text-center">Quiz</button>
+                            <button onclick="handleNoteAction('${note.id}', 'flashcards')" class="py-1 rounded bg-warning-orange/5 hover:bg-warning-orange/10 dark:bg-orange-500/10 dark:hover:bg-orange-500/20 text-[11px] font-bold text-warning-orange dark:text-orange-400 transition-colors text-center">Flashcards</button>
+                        </div>
+                    </div>
+                    `;
+                });
+
+                if (filteredNotes.length === 0) {
+                    noteCards = `<div class="col-span-full text-center text-on-surface-variant dark:text-slate-400 py-12">No matching notes found.</div>`;
+                }
+
+                const container = document.querySelector('#subscreen-container');
+                if (container) {
+                    const gridElement = container.querySelector('.grid');
+                    if (gridElement) {
+                        gridElement.innerHTML = noteCards;
+                    }
+                }
+            }
+        }
+    </script>
+</body>
+</html>
